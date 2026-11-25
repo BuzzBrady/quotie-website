@@ -46,3 +46,6 @@ next-env.d.ts
 
 # claude code personal overrides
 .claude/settings.local.json
+
+# Voice samples for comparing explainer voiceover voices
+public/vsl/vo/samples/
