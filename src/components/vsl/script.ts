@@ -95,7 +95,7 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "4e",
     chapter: "Your engine",
-    dur: 4.5,
+    dur: 5.5,
     vo: "And a finished quote comes back.",
   },
   {
@@ -143,7 +143,7 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "6f",
     chapter: "After the quote",
-    dur: 8,
+    dur: 9.5,
     vo: "Follow-ups, callback leads, site visits, calendar and automations are all in there too.",
   },
   {
