@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Voice samples for comparing explainer voiceover voices
 public/vsl/vo/samples/
+
+# Raw voiceover takes for the explainer video
+recordings/

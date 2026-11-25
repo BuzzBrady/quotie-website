@@ -1,0 +1,219 @@
+#!/usr/bin/env node
+/**
+ * Turns a recorded voiceover take into per-line clips for the explainer video.
+ * macOS only (uses `afconvert`). Needs ELEVENLABS_API_KEY in .env.local for
+ * the transcription step.
+ *
+ * 1. Transcribe a take, with a start/end time for every word:
+ *      node scripts/import-voiceover.mjs transcribe recordings/voiceover-take1.m4a
+ *    → recordings/voiceover-take1.words.json, and a timed transcript printed
+ *      phrase by phrase.
+ *
+ * 2. Write a cuts file saying which stretch of which take is each script line
+ *    (see recordings/cuts.json), then cut:
+ *      node scripts/import-voiceover.mjs cut recordings/cuts.json
+ *    → public/vsl/vo/<id>.m4a and src/components/vsl/voiceover.json, with
+ *      subtitles timed to the spoken words. The video retimes itself.
+ *
+ * A cut is { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 61.2, "to": 68.9 }.
+ * Lines can come from different takes, so a single line can be re-recorded
+ * and swapped in without touching the rest.
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const MANIFEST = join(ROOT, "src/components/vsl/voiceover.json");
+const OUT_DIR = join(ROOT, "public/vsl/vo");
+const RATE = 44100;
+const PAD_BEFORE = 0.08;
+const PAD_AFTER = 0.18;
+const MAX_CUE = 78;
+
+function apiKey() {
+  if (process.env.ELEVENLABS_API_KEY) return process.env.ELEVENLABS_API_KEY;
+  const env = join(ROOT, ".env.local");
+  if (existsSync(env)) {
+    const m = readFileSync(env, "utf8").match(/^ELEVENLABS_API_KEY\s*=\s*["']?([^"'\r\n]+)["']?\s*$/m);
+    if (m) return m[1].trim();
+  }
+  console.error("No ELEVENLABS_API_KEY found in .env.local");
+  process.exit(1);
+}
+
+const wordsPath = (take) => take.replace(/\.[^.]+$/, ".words.json");
+
+/* ------------------------------ transcribe ------------------------------ */
+
+async function transcribe(take) {
+  const file = resolve(ROOT, take);
+  const form = new FormData();
+  form.append("model_id", "scribe_v1");
+  form.append("language_code", "en");
+  form.append("tag_audio_events", "false");
+  form.append("file", new Blob([readFileSync(file)]), basename(file));
+  const res = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
+    method: "POST",
+    headers: { "xi-api-key": apiKey() },
+    body: form,
+  });
+  if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 400)}`);
+  const data = await res.json();
+  const words = (data.words ?? [])
+    .filter((w) => w.type === "word")
+    .map((w) => ({ text: w.text, start: w.start, end: w.end }));
+  writeFileSync(wordsPath(file), `${JSON.stringify(words)}\n`);
+
+  // Print phrase by phrase: a new line at each pause or sentence end.
+  let line = [];
+  const flush = () => {
+    if (!line.length) return;
+    console.log(
+      `${line[0].start.toFixed(2).padStart(7)} – ${line[line.length - 1].end.toFixed(2).padStart(7)}  ${line.map((w) => w.text).join(" ")}`,
+    );
+    line = [];
+  };
+  words.forEach((w, i) => {
+    line.push(w);
+    const next = words[i + 1];
+    if (!next || next.start - w.end > 0.45 || /[.?!]$/.test(w.text)) flush();
+  });
+  console.log(`\n${words.length} words → ${wordsPath(take)}`);
+}
+
+/* --------------------------------- cut --------------------------------- */
+
+function decode(take) {
+  const wav = join(tmpdir(), `vsl-${basename(take)}-${process.pid}.wav`);
+  execFileSync("afconvert", ["-f", "WAVE", "-d", `LEI16@${RATE}`, "-c", "1", resolve(ROOT, take), wav]);
+  const buf = readFileSync(wav);
+  rmSync(wav);
+  // Find the PCM data chunk.
+  let at = 12;
+  while (at < buf.length - 8) {
+    const id = buf.toString("ascii", at, at + 4);
+    const size = buf.readUInt32LE(at + 4);
+    if (id === "data") return buf.subarray(at + 8, at + 8 + size);
+    at += 8 + size + (size % 2);
+  }
+  throw new Error(`No audio data found in ${take}`);
+}
+
+function wavFile(pcm) {
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0);
+  h.writeUInt32LE(36 + pcm.length, 4);
+  h.write("WAVEfmt ", 8);
+  h.writeUInt32LE(16, 16);
+  h.writeUInt16LE(1, 20);
+  h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(RATE, 24);
+  h.writeUInt32LE(RATE * 2, 28);
+  h.writeUInt16LE(2, 32);
+  h.writeUInt16LE(16, 34);
+  h.write("data", 36);
+  h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+
+/** Short fades so a cut never clicks. */
+function fade(pcm) {
+  const n = Math.min(Math.floor(RATE * 0.02), Math.floor(pcm.length / 4));
+  const out = Buffer.from(pcm);
+  for (let i = 0; i < n; i++) {
+    const g = i / n;
+    out.writeInt16LE(Math.round(out.readInt16LE(i * 2) * g), i * 2);
+    const j = out.length - 2 - i * 2;
+    out.writeInt16LE(Math.round(out.readInt16LE(j) * g), j);
+  }
+  return out;
+}
+
+/** Subtitle cues from the spoken words, relative to the start of the clip. */
+function cues(words, offset) {
+  const out = [];
+  let cur = [];
+  const len = () => cur.map((w) => w.text).join(" ").length;
+  const flush = () => {
+    if (!cur.length) return;
+    out.push({
+      at: Math.max(0, +(cur[0].start - offset).toFixed(2)),
+      end: +(cur[cur.length - 1].end - offset).toFixed(2),
+      text: cur.map((w) => w.text).join(" "),
+    });
+    cur = [];
+  };
+  words.forEach((w, i) => {
+    if (cur.length && len() + 1 + w.text.length > MAX_CUE) flush();
+    cur.push(w);
+    const next = words[i + 1];
+    const sentenceEnd = /[.?!]$/.test(w.text) && len() > 24;
+    const clauseEnd = /[,:;]$/.test(w.text) && len() > MAX_CUE * 0.6;
+    const pause = next && next.start - w.end > 0.6;
+    if (!next || sentenceEnd || clauseEnd || pause) flush();
+  });
+  // Each cue stays up until the next one starts.
+  out.forEach((c, i) => {
+    if (out[i + 1]) c.end = out[i + 1].at;
+  });
+  return out;
+}
+
+function cut(cutsFile) {
+  const cuts = JSON.parse(readFileSync(resolve(ROOT, cutsFile), "utf8"));
+  const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : { clips: {} };
+  manifest.voice = "recorded";
+  manifest.model = null;
+  delete manifest.settings;
+  mkdirSync(OUT_DIR, { recursive: true });
+  const pcmCache = new Map();
+  const wordCache = new Map();
+
+  for (const c of cuts) {
+    if (!pcmCache.has(c.take)) {
+      pcmCache.set(c.take, decode(c.take));
+      const wp = wordsPath(resolve(ROOT, c.take));
+      wordCache.set(c.take, existsSync(wp) ? JSON.parse(readFileSync(wp, "utf8")) : []);
+    }
+    const pcm = pcmCache.get(c.take);
+    const from = Math.max(0, c.from - PAD_BEFORE);
+    const to = Math.min(pcm.length / 2 / RATE, c.to + PAD_AFTER);
+    const slice = fade(pcm.subarray(Math.floor(from * RATE) * 2, Math.floor(to * RATE) * 2));
+
+    const wav = join(tmpdir(), `vsl-${c.id}-${process.pid}.wav`);
+    writeFileSync(wav, wavFile(slice));
+    const out = join(OUT_DIR, `${c.id}.m4a`);
+    execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "128000", wav, out]);
+    rmSync(wav);
+
+    const words = wordCache.get(c.take).filter((w) => w.start >= c.from - 0.05 && w.end <= c.to + 0.05);
+    const dur = +(to - from).toFixed(2);
+    manifest.clips[c.id] = {
+      src: `/vsl/vo/${c.id}.m4a?v=${Date.now().toString(36)}`,
+      dur,
+      text: c.text ?? words.map((w) => w.text).join(" "),
+      cues: cues(words, from),
+    };
+    console.log(`${c.id.padEnd(3)} ${String(dur).padStart(6)}s  ${manifest.clips[c.id].text.slice(0, 70)}`);
+  }
+
+  writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
+  const total = Object.values(manifest.clips).reduce((n, c) => n + c.dur, 0);
+  console.log(`\n${Object.keys(manifest.clips).length} clips, ${total.toFixed(1)}s of voice.`);
+}
+
+const [cmd, target] = process.argv.slice(2);
+try {
+  if (cmd === "transcribe" && target) await transcribe(target);
+  else if (cmd === "cut" && target) cut(target);
+  else {
+    console.error("Usage:\n  node scripts/import-voiceover.mjs transcribe <take.m4a>\n  node scripts/import-voiceover.mjs cut <cuts.json>");
+    process.exit(1);
+  }
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
