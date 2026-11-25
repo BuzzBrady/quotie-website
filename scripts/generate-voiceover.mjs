@@ -11,7 +11,9 @@
  *   node scripts/generate-voiceover.mjs --voice <voiceId>                   # every line
  *   node scripts/generate-voiceover.mjs --voice <voiceId> --only 4b,6c      # redo some lines
  *
- * Optional: --model <id> (default eleven_multilingual_v2), --speed <0.7–1.2>.
+ * Optional: --model <id> (default eleven_multilingual_v2), --speed <0.7–1.2>,
+ * --stability <0–1> (lower = more expressive, default 0.5), --style <0–1> (higher = more
+ * performance, default 0), --label <name> (suffix for --sample files, to compare settings).
  * Uses credits on your ElevenLabs plan: roughly one per character.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -67,7 +69,7 @@ async function call(path, init = {}) {
   return res;
 }
 
-async function speak({ voice, text, previous, next, model, speed }) {
+async function speak({ voice, text, previous, next, model, speed, stability = 0.5, style = 0 }) {
   const res = await call(`/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
@@ -77,7 +79,13 @@ async function speak({ voice, text, previous, next, model, speed }) {
       // Neighbouring lines keep the delivery continuous across clips.
       previous_text: previous,
       next_text: next,
-      voice_settings: { stability: 0.5, similarity_boost: 0.75, ...(speed ? { speed } : {}) },
+      voice_settings: {
+        stability,
+        similarity_boost: 0.75,
+        style,
+        use_speaker_boost: true,
+        ...(speed ? { speed } : {}),
+      },
     }),
   });
   return Buffer.from(await res.arrayBuffer());
@@ -102,6 +110,9 @@ async function listVoices() {
 async function main() {
   const model = typeof arg("model") === "string" ? arg("model") : "eleven_multilingual_v2";
   const speed = typeof arg("speed") === "string" ? Number(arg("speed")) : undefined;
+  const stability = typeof arg("stability") === "string" ? Number(arg("stability")) : undefined;
+  const style = typeof arg("style") === "string" ? Number(arg("style")) : undefined;
+  const label = typeof arg("label") === "string" ? `-${arg("label")}` : "";
   const all = lines();
 
   if (arg("list-voices")) return listVoices();
@@ -110,8 +121,8 @@ async function main() {
   if (typeof sample === "string") {
     mkdirSync(SAMPLE_DIR, { recursive: true });
     for (const voice of sample.split(",")) {
-      const buf = await speak({ voice, text: all[0].text, next: all[1].text, model, speed });
-      const file = join(SAMPLE_DIR, `${voice}.mp3`);
+      const buf = await speak({ voice, text: all[0].text, next: all[1].text, model, speed, stability, style });
+      const file = join(SAMPLE_DIR, `${voice}${label}.mp3`);
       writeFileSync(file, buf);
       console.log(`${voice}: ${seconds(buf)}s → ${file}`);
     }
@@ -142,6 +153,8 @@ async function main() {
       next: all[i + 1]?.text,
       model,
       speed,
+      stability,
+      style,
     });
     writeFileSync(join(OUT_DIR, `${line.id}.mp3`), buf);
     // `v` busts the browser cache when a line is regenerated.
@@ -152,6 +165,7 @@ async function main() {
 
   manifest.voice = voice;
   manifest.model = model;
+  manifest.settings = { stability: stability ?? 0.5, style: style ?? 0, speed: speed ?? 1 };
   writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
   const total = Object.values(manifest.clips).reduce((n, c) => n + c.dur, 0);
   console.log(`\nDone. ${chars} characters sent. Spoken length ${total.toFixed(1)}s across ${Object.keys(manifest.clips).length} clips.`);
