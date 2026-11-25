@@ -7,8 +7,22 @@
  * recorded voiceover), change `dur` here and nothing else.
  *
  * `dur` was set from the spoken length of each line at a natural pace plus a
- * short breath, so a voiceover recorded from this script should fit.
+ * short breath. Once a voiceover has been generated
+ * (scripts/generate-voiceover.mjs → voiceover.json) each segment instead runs
+ * for as long as its clip plus a breath, but never shorter than its visuals
+ * need (`dur - VISUAL_SLACK`).
  */
+
+import voiceover from "./voiceover.json";
+
+type Clip = { src: string; dur: number };
+const CLIPS = voiceover.clips as Partial<Record<string, Clip>>;
+
+/** Silence before a line starts and after it ends, in seconds. */
+export const VO_LEAD = 0.3;
+const VO_TAIL = 0.6;
+/** Every scene's animation finishes at least this long before its `dur`. */
+const VISUAL_SLACK = 1.5;
 
 export type SegmentId =
   | "1a" | "1b" | "1c" | "2" | "3"
@@ -152,14 +166,20 @@ const SEGMENTS: SegmentDef[] = [
   },
 ];
 
-export type Segment = SegmentDef & { start: number; end: number };
+export type Segment = SegmentDef & { start: number; end: number; clip: Clip | null };
 
 let cursor = 0;
 export const TIMELINE: Segment[] = SEGMENTS.map((s) => {
-  const seg = { ...s, start: cursor, end: cursor + s.dur };
-  cursor += s.dur;
+  const clip = CLIPS[s.id] ?? null;
+  const dur = clip
+    ? Math.max(s.dur - VISUAL_SLACK, VO_LEAD + clip.dur + VO_TAIL)
+    : s.dur;
+  const seg = { ...s, dur, clip, start: cursor, end: cursor + dur };
+  cursor += dur;
   return seg;
 });
+
+export const HAS_VOICEOVER = TIMELINE.some((s) => s.clip);
 
 export const DURATION = cursor;
 
@@ -230,9 +250,10 @@ function chunk(vo: string): string[] {
  */
 export const CUES: Cue[] = TIMELINE.flatMap((s) => {
   const parts = chunk(s.vo);
-  const lead = 0.25;
+  const lead = s.clip ? VO_LEAD : 0.25;
   const tail = Math.min(1, s.dur * 0.12);
-  const span = s.dur - lead - tail;
+  // With a voiceover the cues cover exactly the spoken clip.
+  const span = s.clip ? s.clip.dur : s.dur - lead - tail;
   const total = parts.reduce((n, p) => n + p.length, 0);
   let at = s.start + lead;
   return parts.map((text) => {
