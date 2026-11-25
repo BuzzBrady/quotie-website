@@ -25,6 +25,12 @@ type Clip = {
 };
 const CLIPS = voiceover.clips as Partial<Record<string, Clip>>;
 
+/** Optional music bed that loops quietly under the whole video. */
+export const MUSIC = ((voiceover as { music?: { src: string; dur: number } }).music ?? null) as {
+  src: string;
+  dur: number;
+} | null;
+
 /** Silence before a line starts and after it ends, in seconds. */
 export const VO_LEAD = 0.3;
 const VO_TAIL = 0.6;
@@ -187,6 +193,7 @@ export const TIMELINE: Segment[] = SEGMENTS.map((s) => {
 });
 
 export const HAS_VOICEOVER = TIMELINE.some((s) => s.clip);
+export const HAS_SOUND = HAS_VOICEOVER || Boolean(MUSIC);
 
 export const DURATION = cursor;
 

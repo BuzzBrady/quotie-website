@@ -16,7 +16,8 @@ import {
 import {
   CHAPTERS,
   DURATION,
-  HAS_VOICEOVER,
+  HAS_SOUND,
+  MUSIC,
   TIMELINE,
   VO_LEAD,
   cueAt,
@@ -44,6 +45,8 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const clipRef = useRef<string | null>(null);
+  const musicRef = useRef<HTMLAudioElement | null>(null);
+  const musicOnRef = useRef(false);
   const barRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef(0);
 
@@ -76,6 +79,10 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
       timeRef.current = next;
       clipRef.current = null; // re-enter the right clip at the new time
       audioRef.current?.pause();
+      if (musicRef.current && MUSIC) {
+        musicRef.current.pause();
+        musicOnRef.current = false; // restart from the new position on the next frame
+      }
       setT(next);
       paint(next);
     },
@@ -102,8 +109,14 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
 
   // Warm the browser cache so each line starts on time.
   useEffect(() => {
-    if (!HAS_VOICEOVER) return;
+    if (!HAS_SOUND) return;
     audioRef.current = new Audio();
+    if (MUSIC) {
+      const m = new Audio(MUSIC.src);
+      m.preload = "auto";
+      m.loop = true;
+      musicRef.current = m;
+    }
     const warm = TIMELINE.flatMap((s) => {
       if (!s.clip) return [];
       const a = new Audio();
@@ -114,16 +127,34 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
     return () => {
       audioRef.current?.pause();
       audioRef.current = null;
+      musicRef.current?.pause();
+      musicRef.current = null;
       warm.forEach((a) => a.removeAttribute("src"));
     };
   }, []);
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted;
+    if (musicRef.current) musicRef.current.muted = muted;
   }, [muted]);
 
   /** Start the clip for the segment at `time`, from wherever `time` falls in it. */
   const voice = useCallback((time: number) => {
+    // Music bed: loops under everything, fading in at the start and out at the end.
+    const music = musicRef.current;
+    if (music && MUSIC) {
+      // Start once per play; asking again every frame would keep restarting it.
+      if (!musicOnRef.current) {
+        musicOnRef.current = true;
+        music.currentTime = time % MUSIC.dur;
+        void music.play().catch(() => {
+          musicOnRef.current = false;
+        });
+      }
+      const fadeIn = Math.min(1, time / 2);
+      const fadeOut = Math.min(1, Math.max(0, (DURATION - time) / 1.5));
+      music.volume = Math.max(0, Math.min(fadeIn, fadeOut));
+    }
     const audio = audioRef.current;
     if (!audio) return;
     const seg = segmentAt(time);
@@ -143,6 +174,8 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
   useEffect(() => {
     if (!playing) {
       audioRef.current?.pause();
+      musicRef.current?.pause();
+      musicOnRef.current = false;
       clipRef.current = null;
       return;
     }
@@ -204,7 +237,7 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
       seek(timeRef.current - 5);
     } else if (e.key === "c") {
       setCaptions((c) => !c);
-    } else if (e.key === "m" && HAS_VOICEOVER) {
+    } else if (e.key === "m" && HAS_SOUND) {
       setMuted((m) => !m);
     } else if (e.key === "f" && canFullscreen) {
       toggleFullscreen();
@@ -362,7 +395,7 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
             {chapter}
           </span>
 
-          {HAS_VOICEOVER && (
+          {HAS_SOUND && (
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}

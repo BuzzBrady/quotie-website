@@ -15,6 +15,11 @@
  *    → public/vsl/vo/<id>.m4a and src/components/vsl/voiceover.json, with
  *      subtitles timed to the spoken words. The video retimes itself.
  *
+ * 3. Add a music bed (optional):
+ *      node scripts/import-voiceover.mjs music <track.mp3> [gain]
+ *    → public/vsl/music.m4a at a low level (default gain 0.017, about 18 dB under the voice). The quiet level
+ *      is baked into the file because phones ignore volume set from a web page.
+ *
  * A cut is { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 61.2, "to": 68.9 }.
  * The file is { "fixes": { "labor": "labour" }, "cuts": [ ... ] }; fixes correct the
  * transcript's spelling in the subtitles.
@@ -121,6 +126,24 @@ function wavFile(pcm) {
   return Buffer.concat([h, pcm]);
 }
 
+const VOICE_TARGET_DB = -27; // average level every take is brought to, so takes match
+const rmsOf = (pcm) => {
+  let sum = 0;
+  for (let i = 0; i < pcm.length - 1; i += 2) sum += pcm.readInt16LE(i) ** 2;
+  return Math.sqrt(sum / Math.max(1, pcm.length / 2));
+};
+
+/** Apply gain with a soft ceiling, so louder peaks round off instead of clipping. */
+function level(pcm, gain) {
+  const out = Buffer.alloc(pcm.length);
+  const ceiling = 0.92;
+  for (let i = 0; i < pcm.length - 1; i += 2) {
+    const x = (pcm.readInt16LE(i) / 32768) * gain;
+    out.writeInt16LE(Math.round(Math.tanh(x / ceiling) * ceiling * 32767), i);
+  }
+  return out;
+}
+
 /** Short fades so a cut never clicks. */
 function fade(pcm) {
   const n = Math.min(Math.floor(RATE * 0.02), Math.floor(pcm.length / 4));
@@ -179,6 +202,17 @@ function cut(cutsFile) {
   const pcmCache = new Map();
   const wordCache = new Map();
 
+  // One gain per take, from the average level of the parts of it we use.
+  const gainFor = (take) => {
+    const pcm = pcmCache.get(take);
+    const used = cuts.filter((c) => c.take === take);
+    const joined = Buffer.concat(
+      used.map((c) => pcm.subarray(Math.floor(c.from * RATE) * 2, Math.floor(c.to * RATE) * 2)),
+    );
+    return (32768 * 10 ** (VOICE_TARGET_DB / 20)) / Math.max(1, rmsOf(joined));
+  };
+  const gains = new Map();
+
   for (const c of cuts) {
     if (!pcmCache.has(c.take)) {
       pcmCache.set(c.take, decode(c.take));
@@ -189,7 +223,10 @@ function cut(cutsFile) {
     const pcm = pcmCache.get(c.take);
     const from = Math.max(0, c.from - PAD_BEFORE);
     const to = Math.min(pcm.length / 2 / RATE, c.to + PAD_AFTER);
-    const slice = fade(pcm.subarray(Math.floor(from * RATE) * 2, Math.floor(to * RATE) * 2));
+    if (!gains.has(c.take)) gains.set(c.take, gainFor(c.take));
+    const slice = fade(
+      level(pcm.subarray(Math.floor(from * RATE) * 2, Math.floor(to * RATE) * 2), gains.get(c.take)),
+    );
 
     const wav = join(tmpdir(), `vsl-${c.id}-${process.pid}.wav`);
     writeFileSync(wav, wavFile(slice));
@@ -213,12 +250,31 @@ function cut(cutsFile) {
   console.log(`\n${Object.keys(manifest.clips).length} clips, ${total.toFixed(1)}s of voice.`);
 }
 
-const [cmd, target] = process.argv.slice(2);
+function music(track, gain = 0.017) {
+  const pcm = Buffer.from(decode(track));
+  for (let i = 0; i < pcm.length - 1; i += 2) {
+    pcm.writeInt16LE(Math.round(pcm.readInt16LE(i) * gain), i);
+  }
+  const wav = join(tmpdir(), `vsl-music-${process.pid}.wav`);
+  writeFileSync(wav, wavFile(pcm));
+  mkdirSync(dirname(OUT_DIR), { recursive: true });
+  const out = join(dirname(OUT_DIR), "music.m4a");
+  execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "96000", wav, out]);
+  rmSync(wav);
+  const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : { clips: {} };
+  const dur = +(pcm.length / 2 / RATE).toFixed(2);
+  manifest.music = { src: `/vsl/music.m4a?v=${Date.now().toString(36)}`, dur, source: basename(track), gain };
+  writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`Music bed: ${dur}s at gain ${gain} → ${out}`);
+}
+
+const [cmd, target, extra] = process.argv.slice(2);
 try {
   if (cmd === "transcribe" && target) await transcribe(target);
   else if (cmd === "cut" && target) cut(target);
+  else if (cmd === "music" && target) music(target, extra ? Number(extra) : undefined);
   else {
-    console.error("Usage:\n  node scripts/import-voiceover.mjs transcribe <take.m4a>\n  node scripts/import-voiceover.mjs cut <cuts.json>");
+    console.error("Usage:\n  node scripts/import-voiceover.mjs transcribe <take.m4a>\n  node scripts/import-voiceover.mjs cut <cuts.json>\n  node scripts/import-voiceover.mjs music <track.mp3> [gain]");
     process.exit(1);
   }
 } catch (e) {

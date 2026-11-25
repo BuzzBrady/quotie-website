@@ -3,7 +3,7 @@
   "model": null,
   "clips": {
     "2": {
-      "src": "/vsl/vo/2.m4a?v=mwvfqsa9",
+      "src": "/vsl/vo/2.m4a?v=mwvhv9lc",
       "dur": 10.5,
       "text": "Now, here's how it works. You tell us how you'd price a job, maybe send us a few quotes. We'll build your form, your pricing logic, your wording, and all of your documents.",
       "cues": [
@@ -30,7 +30,7 @@
       ]
     },
     "3": {
-      "src": "/vsl/vo/3.m4a?v=mwvfqsbd",
+      "src": "/vsl/vo/3.m4a?v=mwvhv9n2",
       "dur": 11.26,
       "text": "After that, you or your team fill in a form. Here's a simple example, a solar installer. A few questions on a phone on site, then hit Create Quote.",
       "cues": [
@@ -57,7 +57,7 @@
       ]
     },
     "1a": {
-      "src": "/vsl/vo/1a.m4a?v=mwvfqs6j",
+      "src": "/vsl/vo/1a.m4a?v=mwvhv9gr",
       "dur": 14.04,
       "text": "If you run a service-based business, this process might be pretty familiar to you. A full day on site and then copying last month's job into a new spreadsheet. Then what goes out is one plain page with a number on it.",
       "cues": [
@@ -84,7 +84,7 @@
       ]
     },
     "1b": {
-      "src": "/vsl/vo/1b.m4a?v=mwvfqs7g",
+      "src": "/vsl/vo/1b.m4a?v=mwvhv9hk",
       "dur": 3.32,
       "text": "It took far too long, and it looks like every other quote your customer got.",
       "cues": [
@@ -96,7 +96,7 @@
       ]
     },
     "1c": {
-      "src": "/vsl/vo/1c.m4a?v=mwvfqs95",
+      "src": "/vsl/vo/1c.m4a?v=mwvhv9jr",
       "dur": 20.36,
       "text": "Welcome to Quotie. We've spent nearly two years building a different way to quote. Your own business logic built into a custom engine that generates a full proposal for every job. Your scope, your options, your pricing, your past work, your reviews, your terms, everything bundled into one nice proposal.",
       "cues": [
@@ -133,7 +133,7 @@
       ]
     },
     "4a": {
-      "src": "/vsl/vo/4a.m4a?v=mwvfqsce",
+      "src": "/vsl/vo/4a.m4a?v=mwvhv9o9",
       "dur": 5.8,
       "text": "Nothing is previewed. Your answers go straight into a custom engine built on your rules, and it does three things.",
       "cues": [
@@ -150,7 +150,7 @@
       ]
     },
     "4b": {
-      "src": "/vsl/vo/4b.m4a?v=mwvfqsdk",
+      "src": "/vsl/vo/4b.m4a?v=mwvhv9pu",
       "dur": 10.08,
       "text": "One: calculations. Double storey, so labour moves to the two-storey rate. Any additional equipment like harnessing gear or an EWP hire goes in as well.",
       "cues": [
@@ -167,7 +167,7 @@
       ]
     },
     "4c": {
-      "src": "/vsl/vo/4c.m4a?v=mwvfqsel",
+      "src": "/vsl/vo/4c.m4a?v=mwvhv9qw",
       "dur": 5.12,
       "text": "Two: text. Battery selected, so the backup circuit goes into the scope of works.",
       "cues": [
@@ -179,7 +179,7 @@
       ]
     },
     "4d": {
-      "src": "/vsl/vo/4d.m4a?v=mwvfqsfo",
+      "src": "/vsl/vo/4d.m4a?v=mwvhv9s6",
       "dur": 8.4,
       "text": "Three: pages. Battery quoted, so the battery spec and warranty pages go in. No battery, no battery pages.",
       "cues": [
@@ -196,7 +196,7 @@
       ]
     },
     "4e": {
-      "src": "/vsl/vo/4e.m4a?v=mwvfqsgs",
+      "src": "/vsl/vo/4e.m4a?v=mwvhv9t3",
       "dur": 4.02,
       "text": "And a fully fleshed out multi-page proposal comes back.",
       "cues": [
@@ -208,7 +208,7 @@
       ]
     },
     "4f": {
-      "src": "/vsl/vo/4f.m4a?v=mwvfqsij",
+      "src": "/vsl/vo/4f.m4a?v=mwvhv9uv",
       "dur": 12.48,
       "text": "That example had three fields and three rules. A real build goes a lot further. Full matrices, sections that repeat for every room, rules that depend on other rules, up to four options on one quote.",
       "cues": [
@@ -234,5 +234,11 @@
         }
       ]
     }
+  },
+  "music": {
+    "src": "/vsl/music.m4a?v=mwvhva8i",
+    "dur": 114.05,
+    "source": "nastelbom-digital-technology-331440.mp3",
+    "gain": 0.017
   }
 }
