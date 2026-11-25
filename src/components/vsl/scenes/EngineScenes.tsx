@@ -62,7 +62,7 @@ function Rail({ t }: { t: number }) {
       </div>
 
       <Appear t={l} at={3.4} className="mt-7">
-        <Mono className="text-[11px] text-white/45">Your engine does three jobs</Mono>
+        <Mono className="text-[11px] text-white/45">Your engine does three things</Mono>
         <div className="mt-3 space-y-1">
           {JOBS.map((j) => {
             const done = t >= j.end;
