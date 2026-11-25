@@ -1,0 +1,25 @@
+{
+  "fixes": {
+    "Quoti.": "Quotie.",
+    "story,": "storey,",
+    "two-story": "two-storey",
+    "labor": "labour",
+    "matrixes,": "matrices,",
+    "One,": "One:",
+    "Two,": "Two:",
+    "Three,": "Three:"
+  },
+  "cuts": [
+    { "id": "1a", "take": "recordings/voiceover-take1.m4a", "from": 1.36, "to": 15.14 },
+    { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 15.8, "to": 18.86 },
+    { "id": "1c", "take": "recordings/voiceover-take1.m4a", "from": 20.42, "to": 40.52 },
+    { "id": "2", "take": "recordings/voiceover-take1.m4a", "from": 41.46, "to": 51.7 },
+    { "id": "3", "take": "recordings/voiceover-take1.m4a", "from": 54.34, "to": 65.34 },
+    { "id": "4a", "take": "recordings/voiceover-take1.m4a", "from": 68.12, "to": 73.66 },
+    { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 74.92, "to": 84.74 },
+    { "id": "4c", "take": "recordings/voiceover-take1.m4a", "from": 85.48, "to": 90.34 },
+    { "id": "4d", "take": "recordings/voiceover-take1.m4a", "from": 92.94, "to": 101.08 },
+    { "id": "4e", "take": "recordings/voiceover-take1.m4a", "from": 103.36, "to": 107.12 },
+    { "id": "4f", "take": "recordings/voiceover-take1.m4a", "from": 108.92, "to": 121.14 }
+  ]
+}

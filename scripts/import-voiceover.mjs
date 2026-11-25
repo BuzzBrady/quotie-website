@@ -10,12 +10,14 @@
  *      phrase by phrase.
  *
  * 2. Write a cuts file saying which stretch of which take is each script line
- *    (see recordings/cuts.json), then cut:
+ *    (src/components/vsl/voiceover/cuts.json), then cut:
  *      node scripts/import-voiceover.mjs cut recordings/cuts.json
  *    → public/vsl/vo/<id>.m4a and src/components/vsl/voiceover.json, with
  *      subtitles timed to the spoken words. The video retimes itself.
  *
  * A cut is { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 61.2, "to": 68.9 }.
+ * The file is { "fixes": { "labor": "labour" }, "cuts": [ ... ] }; fixes correct the
+ * transcript's spelling in the subtitles.
  * Lines can come from different takes, so a single line can be re-recorded
  * and swapped in without touching the rest.
  */
@@ -147,7 +149,9 @@ function cues(words, offset) {
     cur = [];
   };
   words.forEach((w, i) => {
-    if (cur.length && len() + 1 + w.text.length > MAX_CUE) flush();
+    // Let a cue run slightly long rather than strand the last word of a sentence.
+    const room = /[.?!]$/.test(w.text) ? MAX_CUE + 12 : MAX_CUE;
+    if (cur.length && len() + 1 + w.text.length > room) flush();
     cur.push(w);
     const next = words[i + 1];
     const sentenceEnd = /[.?!]$/.test(w.text) && len() > 24;
@@ -163,7 +167,10 @@ function cues(words, offset) {
 }
 
 function cut(cutsFile) {
-  const cuts = JSON.parse(readFileSync(resolve(ROOT, cutsFile), "utf8"));
+  const parsed = JSON.parse(readFileSync(resolve(ROOT, cutsFile), "utf8"));
+  const cuts = Array.isArray(parsed) ? parsed : parsed.cuts;
+  // Spelling fixes for the transcript, e.g. { "Quoti.": "Quotie.", "labor": "labour" }
+  const fixes = Array.isArray(parsed) ? {} : (parsed.fixes ?? {});
   const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : { clips: {} };
   manifest.voice = "recorded";
   manifest.model = null;
@@ -176,7 +183,8 @@ function cut(cutsFile) {
     if (!pcmCache.has(c.take)) {
       pcmCache.set(c.take, decode(c.take));
       const wp = wordsPath(resolve(ROOT, c.take));
-      wordCache.set(c.take, existsSync(wp) ? JSON.parse(readFileSync(wp, "utf8")) : []);
+      const raw = existsSync(wp) ? JSON.parse(readFileSync(wp, "utf8")) : [];
+      wordCache.set(c.take, raw.map((w) => ({ ...w, text: fixes[w.text] ?? w.text })));
     }
     const pcm = pcmCache.get(c.take);
     const from = Math.max(0, c.from - PAD_BEFORE);

@@ -15,7 +15,14 @@
 
 import voiceover from "./voiceover.json";
 
-type Clip = { src: string; dur: number };
+type Clip = {
+  src: string;
+  dur: number;
+  /** What was actually said, when the clip is a recording (may differ from `vo`). */
+  text?: string;
+  /** Subtitle cues timed to the spoken words, relative to the start of the clip. */
+  cues?: { at: number; end: number; text: string }[];
+};
 const CLIPS = voiceover.clips as Partial<Record<string, Clip>>;
 
 /** Silence before a line starts and after it ends, in seconds. */
@@ -249,6 +256,10 @@ function chunk(vo: string): string[] {
  * be nudged to the recording.
  */
 export const CUES: Cue[] = TIMELINE.flatMap((s) => {
+  if (s.clip?.cues?.length) {
+    const base = s.start + VO_LEAD;
+    return s.clip.cues.map((c) => ({ start: base + c.at, end: base + c.end + 0.25, text: c.text }));
+  }
   const parts = chunk(s.vo);
   const lead = s.clip ? VO_LEAD : 0.25;
   const tail = Math.min(1, s.dur * 0.12);
