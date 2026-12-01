@@ -144,6 +144,11 @@ const LOOKALIKES = [
   { business: "Business No. 4", price: "$20,150" },
 ];
 
+// Sample evening, minutes after noon: 7:55 pm to 9:47 pm.
+const CLOCK_FROM = 7 * 60 + 55;
+const CLOCK_TO = 9 * 60 + 47;
+const clockText = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")} pm`;
+
 function Problem({ t }: { t: number }) {
   const l = t - T["1a"].start;
   const b = t - T["1b"].start; // negative until 1b
@@ -155,6 +160,8 @@ function Problem({ t }: { t: number }) {
   const chatAt = d * 0.47;
   const pageAt = d * 0.74;
   const pageIn = ramp(l, pageAt, pageAt + 0.8);
+  // The evening goes by while the quote gets fiddled with.
+  const mins = Math.round(lerp(CLOCK_FROM, CLOCK_TO, ramp(l, 0.6, pageAt + 0.6)));
   const starts = [0.3, wordAt, chatAt];
   const windowOpacity = (i: number) => {
     const shown = ramp(l, starts[i], starts[i] + 0.5);
@@ -175,7 +182,12 @@ function Problem({ t }: { t: number }) {
         <Mono className="text-[13px] text-ink-faint">The quote you send now</Mono>
       </Appear>
       <div className="absolute right-[90px] top-[66px]" style={{ opacity: Math.min(ramp(l, 0.4, 0.9), sheetOut) }}>
-        <span className="font-mono text-[20px] text-ink-soft tnum">9:47 pm</span>
+        <div className="flex items-baseline justify-end gap-3">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+            Started {clockText(CLOCK_FROM)}
+          </span>
+          <span className="font-mono text-[20px] text-ink tnum">{clockText(mins)}</span>
+        </div>
       </div>
 
       <div className="absolute left-[90px] top-[126px]" style={{ opacity: windowOpacity(0) }}>
@@ -208,7 +220,7 @@ function Problem({ t }: { t: number }) {
       </div>
       <div className="absolute left-[90px] top-[610px]" style={{ opacity: Math.min(pageIn, sheetOut) }}>
         <div className="font-jakarta text-[34px] font-extrabold tracking-[-0.03em] text-ink">
-          Whichever way you do it: <span className="mark-live">one plain page.</span>
+          An evening gone, for <span className="mark-live">one plain page.</span>
         </div>
       </div>
 
