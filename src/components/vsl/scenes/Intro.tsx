@@ -180,7 +180,7 @@ function QuotingApp({ l }: { l: number }) {
   );
 }
 
-const WAYS = ["Last month's spreadsheet", "An old Word template", "An AI chatbot", "Off-the-shelf software"];
+const WAYS = ["Last month's spreadsheet", "An old Word template", "Off-the-shelf software", "An AI chatbot"];
 
 const LOOKALIKES = [
   { business: "Your Business", price: "$20,640" },
@@ -202,13 +202,13 @@ function Problem({ t }: { t: number }) {
   // The three ways people quote now arrive one after another, then the result.
   const d = T["1a"].dur;
   const wordAt = d * 0.2;
-  const chatAt = d * 0.38;
-  const appAt = d * 0.56;
+  const appAt = d * 0.38;
+  const chatAt = d * 0.56;
   const pageAt = d * 0.76;
   const pageIn = ramp(l, pageAt, pageAt + 0.8);
   // The evening goes by while the quote gets fiddled with.
   const mins = Math.round(lerp(CLOCK_FROM, CLOCK_TO, ramp(l, 0.6, pageAt + 0.6)));
-  const starts = [0.3, wordAt, chatAt, appAt];
+  const starts = [0.3, wordAt, appAt, chatAt];
   // Opaque once in, so a window never shows through the one stacked on top of it.
   const windowOpacity = (i: number) => (sheetOut < 1 ? sheetOut : ramp(l, starts[i], starts[i] + 0.3));
 
@@ -244,15 +244,15 @@ function Problem({ t }: { t: number }) {
       </div>
       <div
         className="absolute left-[380px] top-[244px]"
-        style={{ opacity: windowOpacity(2), transform: `translateY(${(1 - ramp(l, chatAt, chatAt + 0.5)) * 18}px)` }}
-      >
-        <AiChat l={l - chatAt} />
-      </div>
-      <div
-        className="absolute left-[524px] top-[318px]"
-        style={{ opacity: windowOpacity(3), transform: `translateY(${(1 - ramp(l, appAt, appAt + 0.5)) * 18}px)` }}
+        style={{ opacity: windowOpacity(2), transform: `translateY(${(1 - ramp(l, appAt, appAt + 0.5)) * 18}px)` }}
       >
         <QuotingApp l={l - appAt} />
+      </div>
+      <div
+        className="absolute left-[520px] top-[306px]"
+        style={{ opacity: windowOpacity(3), transform: `translateY(${(1 - ramp(l, chatAt, chatAt + 0.5)) * 18}px)` }}
+      >
+        <AiChat l={l - chatAt} />
       </div>
 
       <div className="absolute left-[90px] top-[572px] flex gap-6" style={{ opacity: sheetOut }}>

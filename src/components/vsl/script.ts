@@ -54,8 +54,8 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "1a",
     chapter: "The quote you send now",
-    dur: 19,
-    vo: "If you run a service business, you probably quote one of four ways. Copying last month's job into a spreadsheet. Editing an old Word document. Asking an AI chatbot to write it for you. Or paying for off-the-shelf software that's okay, but was never built around your business. Whichever it is, what goes out is one plain page that you've fiddled with for far too long.",
+    dur: 27,
+    vo: "If you run a service-based business, you probably quote in one of these ways. A spreadsheet you've reused from other jobs. A document template, where you go back, fill everything in by hand, and check it all again. Quoting software that's a bit generic, and was never built around your business. Or lately, an AI chatbot, which gives you an okay-looking quote with numbers you can't trust. Whichever it is, what goes out is one plain page that you've fiddled with for far too long.",
   },
   {
     id: "1b",
