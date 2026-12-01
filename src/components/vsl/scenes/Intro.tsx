@@ -135,7 +135,52 @@ function AiChat({ l }: { l: number }) {
   );
 }
 
-const WAYS = ["Last month's spreadsheet", "An old Word template", "An AI chatbot"];
+const APP_LINES = [
+  ["Solar system", "$9,990"],
+  ["Installation", "$1,800"],
+  ["Battery", "$8,200"],
+];
+
+/** Generic off-the-shelf quoting software: tidy enough, one fixed template, no room for your rules. */
+function QuotingApp({ l }: { l: number }) {
+  return (
+    <div className="w-[340px] overflow-hidden rounded-lg bg-white text-[#222] shadow-[0_24px_50px_-18px_rgba(11,22,38,0.55)] ring-1 ring-black/10">
+      <div className="flex items-center gap-2 bg-[#5b4bc4] px-3.5 py-2.5 text-[12px] font-semibold text-white">
+        <span className="h-2.5 w-2.5 rounded-full bg-white/80" />
+        Quoting software
+        <span className="ml-auto font-normal text-white/70">New quote</span>
+      </div>
+      <div className="space-y-2 px-3.5 py-3 text-[12px]">
+        <div className="flex items-center justify-between rounded border border-[#d9dbe3] px-2.5 py-1.5" style={{ opacity: ramp(l, 0.4, 0.8) }}>
+          <span className="text-[#777]">Template</span>
+          <span className="font-semibold">Standard ▾</span>
+        </div>
+        {APP_LINES.map(([label, price], i) => (
+          <div
+            key={label}
+            className="flex items-center justify-between border-b border-[#eceef3] pb-1.5"
+            style={{ opacity: stagger(l, 0.9, 0.3, i, 0.3) }}
+          >
+            <span>{label}</span>
+            <span className="tnum">{price}</span>
+          </div>
+        ))}
+        <div className="flex items-center justify-between text-[#9aa0ad]" style={{ opacity: ramp(l, 1.9, 2.3) }}>
+          <span>+ Add your own pricing rule</span>
+          <span className="rounded bg-[#eef0f4] px-1.5 py-0.5 text-[10px] uppercase tracking-wide">Not available</span>
+        </div>
+        <div
+          className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#b45309]"
+          style={{ opacity: ramp(l, 2.5, 3) }}
+        >
+          Built for everyone. Not for you.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const WAYS = ["Last month's spreadsheet", "An old Word template", "An AI chatbot", "Off-the-shelf software"];
 
 const LOOKALIKES = [
   { business: "Your Business", price: "$20,640" },
@@ -156,18 +201,16 @@ function Problem({ t }: { t: number }) {
   const sheetOut = 1 - ramp(b, 0, 0.5);
   // The three ways people quote now arrive one after another, then the result.
   const d = T["1a"].dur;
-  const wordAt = d * 0.25;
-  const chatAt = d * 0.47;
-  const pageAt = d * 0.74;
+  const wordAt = d * 0.2;
+  const chatAt = d * 0.38;
+  const appAt = d * 0.56;
+  const pageAt = d * 0.76;
   const pageIn = ramp(l, pageAt, pageAt + 0.8);
   // The evening goes by while the quote gets fiddled with.
   const mins = Math.round(lerp(CLOCK_FROM, CLOCK_TO, ramp(l, 0.6, pageAt + 0.6)));
-  const starts = [0.3, wordAt, chatAt];
-  const windowOpacity = (i: number) => {
-    const shown = ramp(l, starts[i], starts[i] + 0.5);
-    const behind = starts[i + 1] !== undefined ? ramp(l, starts[i + 1], starts[i + 1] + 0.5) : 0;
-    return Math.min(shown * (1 - 0.3 * behind), sheetOut);
-  };
+  const starts = [0.3, wordAt, chatAt, appAt];
+  // Opaque once in, so a window never shows through the one stacked on top of it.
+  const windowOpacity = (i: number) => (sheetOut < 1 ? sheetOut : ramp(l, starts[i], starts[i] + 0.3));
 
   // The plain page shrinks from its solo spot into the first slot of a row of four.
   const soloW = 330;
@@ -194,27 +237,33 @@ function Problem({ t }: { t: number }) {
         <Spreadsheet l={l} />
       </div>
       <div
-        className="absolute left-[280px] top-[206px]"
+        className="absolute left-[230px] top-[184px]"
         style={{ opacity: windowOpacity(1), transform: `translateY(${(1 - ramp(l, wordAt, wordAt + 0.5)) * 18}px)` }}
       >
         <WordDoc l={l - wordAt} />
       </div>
       <div
-        className="absolute left-[478px] top-[292px]"
+        className="absolute left-[380px] top-[244px]"
         style={{ opacity: windowOpacity(2), transform: `translateY(${(1 - ramp(l, chatAt, chatAt + 0.5)) * 18}px)` }}
       >
         <AiChat l={l - chatAt} />
       </div>
+      <div
+        className="absolute left-[524px] top-[318px]"
+        style={{ opacity: windowOpacity(3), transform: `translateY(${(1 - ramp(l, appAt, appAt + 0.5)) * 18}px)` }}
+      >
+        <QuotingApp l={l - appAt} />
+      </div>
 
-      <div className="absolute left-[90px] top-[572px] flex gap-7" style={{ opacity: sheetOut }}>
+      <div className="absolute left-[90px] top-[572px] flex gap-6" style={{ opacity: sheetOut }}>
         {WAYS.map((w, i) => (
           <div
             key={w}
             className="flex items-baseline gap-2"
             style={{ opacity: ramp(l, starts[i], starts[i] + 0.5) }}
           >
-            <span className="font-mono text-[12px] text-brand-blue tnum">0{i + 1}</span>
-            <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-ink-soft">{w}</span>
+            <span className="font-mono text-[11px] text-brand-blue tnum">0{i + 1}</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">{w}</span>
           </div>
         ))}
       </div>
