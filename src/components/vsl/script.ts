@@ -55,7 +55,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "1a",
     chapter: "The quote you send now",
     dur: 15,
-    vo: "If you run a service business, you'd probably know the look of this quote. A full day on site, then a full night copying a similar job from last month into a new spreadsheet. What goes out is one plain page with a price on it.",
+    vo: "If you run a service business, you probably quote one of three ways. Copying last month's job into a spreadsheet. Editing an old Word document. Or lately, asking an AI chatbot to write it for you. Whichever it is, what goes out is one plain page with a price on it.",
   },
   {
     id: "1b",
