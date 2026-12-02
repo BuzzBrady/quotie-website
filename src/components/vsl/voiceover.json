@@ -3,7 +3,7 @@
   "model": null,
   "clips": {
     "2": {
-      "src": "/vsl/vo/2.m4a?v=mwvhv9lc",
+      "src": "/vsl/vo/2.m4a?v=mx5d4qc8",
       "dur": 10.5,
       "text": "Now, here's how it works. You tell us how you'd price a job, maybe send us a few quotes. We'll build your form, your pricing logic, your wording, and all of your documents.",
       "cues": [
@@ -30,7 +30,7 @@
       ]
     },
     "3": {
-      "src": "/vsl/vo/3.m4a?v=mwvhv9n2",
+      "src": "/vsl/vo/3.m4a?v=mx5d4qen",
       "dur": 11.26,
       "text": "After that, you or your team fill in a form. Here's a simple example, a solar installer. A few questions on a phone on site, then hit Create Quote.",
       "cues": [
@@ -57,46 +57,46 @@
       ]
     },
     "1a": {
-      "src": "/vsl/vo/1a.m4a?v=mwvhv9gr",
-      "dur": 14.04,
-      "text": "If you run a service-based business, this process might be pretty familiar to you. A full day on site and then copying last month's job into a new spreadsheet. Then what goes out is one plain page with a number on it.",
+      "src": "/vsl/vo/1a.m4a?v=mx5d4q47",
+      "dur": 13.68,
+      "text": "If you're a service-based business, how are you quoting right now? An old spreadsheet, a Word template, generic software, or lately, an AI chatbot? Either way, you end up in the same place: one plain page that took way too long.",
       "cues": [
         {
           "at": 0.08,
-          "end": 2.52,
-          "text": "If you run a service-based business,"
+          "end": 3.54,
+          "text": "If you're a service-based business, how are you quoting right now?"
         },
         {
-          "at": 2.52,
-          "end": 5.66,
-          "text": "this process might be pretty familiar to you."
+          "at": 3.54,
+          "end": 7.1,
+          "text": "An old spreadsheet, a Word template, generic software,"
         },
         {
-          "at": 5.66,
-          "end": 10.68,
-          "text": "A full day on site and then copying last month's job into a new spreadsheet."
+          "at": 7.1,
+          "end": 9.22,
+          "text": "or lately, an AI chatbot?"
         },
         {
-          "at": 10.68,
-          "end": 13.86,
-          "text": "Then what goes out is one plain page with a number on it."
+          "at": 9.22,
+          "end": 13.5,
+          "text": "Either way, you end up in the same place: one plain page that took way too long."
         }
       ]
     },
     "1b": {
-      "src": "/vsl/vo/1b.m4a?v=mwvhv9hk",
-      "dur": 3.32,
-      "text": "It took far too long, and it looks like every other quote your customer got.",
+      "src": "/vsl/vo/1b.m4a?v=mx5d4q8g",
+      "dur": 2.3,
+      "text": "And it looks like every other quote your customer got.",
       "cues": [
         {
           "at": 0.08,
-          "end": 3.14,
-          "text": "It took far too long, and it looks like every other quote your customer got."
+          "end": 2.12,
+          "text": "And it looks like every other quote your customer got."
         }
       ]
     },
     "1c": {
-      "src": "/vsl/vo/1c.m4a?v=mwvhv9jr",
+      "src": "/vsl/vo/1c.m4a?v=mx5d4qat",
       "dur": 20.36,
       "text": "Welcome to Quotie. We've spent nearly two years building a different way to quote. Your own business logic built into a custom engine that generates a full proposal for every job. Your scope, your options, your pricing, your past work, your reviews, your terms, everything bundled into one nice proposal.",
       "cues": [
@@ -133,7 +133,7 @@
       ]
     },
     "4a": {
-      "src": "/vsl/vo/4a.m4a?v=mwvhv9o9",
+      "src": "/vsl/vo/4a.m4a?v=mx5d4qfm",
       "dur": 5.8,
       "text": "Nothing is previewed. Your answers go straight into a custom engine built on your rules, and it does three things.",
       "cues": [
@@ -150,7 +150,7 @@
       ]
     },
     "4b": {
-      "src": "/vsl/vo/4b.m4a?v=mwvhv9pu",
+      "src": "/vsl/vo/4b.m4a?v=mx5d4qgy",
       "dur": 10.08,
       "text": "One: calculations. Double storey, so labour moves to the two-storey rate. Any additional equipment like harnessing gear or an EWP hire goes in as well.",
       "cues": [
@@ -167,7 +167,7 @@
       ]
     },
     "4c": {
-      "src": "/vsl/vo/4c.m4a?v=mwvhv9qw",
+      "src": "/vsl/vo/4c.m4a?v=mx5d4qhu",
       "dur": 5.12,
       "text": "Two: text. Battery selected, so the backup circuit goes into the scope of works.",
       "cues": [
@@ -179,7 +179,7 @@
       ]
     },
     "4d": {
-      "src": "/vsl/vo/4d.m4a?v=mwvhv9s6",
+      "src": "/vsl/vo/4d.m4a?v=mx5d4qjz",
       "dur": 8.4,
       "text": "Three: pages. Battery quoted, so the battery spec and warranty pages go in. No battery, no battery pages.",
       "cues": [
@@ -196,7 +196,7 @@
       ]
     },
     "4e": {
-      "src": "/vsl/vo/4e.m4a?v=mwvhv9t3",
+      "src": "/vsl/vo/4e.m4a?v=mx5d4qkt",
       "dur": 4.02,
       "text": "And a fully fleshed out multi-page proposal comes back.",
       "cues": [
@@ -208,7 +208,7 @@
       ]
     },
     "4f": {
-      "src": "/vsl/vo/4f.m4a?v=mwvhv9uv",
+      "src": "/vsl/vo/4f.m4a?v=mx5d4qmg",
       "dur": 12.48,
       "text": "That example had three fields and three rules. A real build goes a lot further. Full matrices, sections that repeat for every room, rules that depend on other rules, up to four options on one quote.",
       "cues": [

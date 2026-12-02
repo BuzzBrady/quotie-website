@@ -236,6 +236,8 @@ function cut(cutsFile) {
 
     const words = wordCache.get(c.take).filter((w) => w.start >= c.from - 0.05 && w.end <= c.to + 0.05);
     const dur = +(to - from).toFixed(2);
+    // A cut can start mid-sentence in the take; the line still starts with a capital.
+    if (words[0]) words[0] = { ...words[0], text: words[0].text[0].toUpperCase() + words[0].text.slice(1) };
     manifest.clips[c.id] = {
       src: `/vsl/vo/${c.id}.m4a?v=${Date.now().toString(36)}`,
       dur,

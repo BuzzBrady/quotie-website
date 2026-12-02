@@ -29,8 +29,8 @@ function Spreadsheet({ l }: { l: number }) {
         ))}
       </div>
       {SHEET_ROWS.map((row, i) => {
-        const shown = stagger(l, 0.7, 0.45, i, 0.3);
-        const active = shown > 0 && stagger(l, 0.7, 0.45, i + 1, 0.3) === 0;
+        const shown = stagger(l, 0.6, 0.3, i, 0.25);
+        const active = shown > 0 && stagger(l, 0.6, 0.3, i + 1, 0.25) === 0;
         return (
           <div
             key={i}
@@ -59,7 +59,7 @@ function Spreadsheet({ l }: { l: number }) {
 
 /** An old quote opened in a word processor: find-and-replace the last customer's details. */
 function WordDoc({ l }: { l: number }) {
-  const replaced = l >= 1.7;
+  const replaced = l >= 0.8;
   return (
     <div className="w-[430px] overflow-hidden rounded-md bg-[#eef0f3] text-[#222] shadow-[0_24px_50px_-20px_rgba(11,22,38,0.45)] ring-1 ring-black/10">
       <div className="flex items-center gap-2 bg-[#2b579a] px-3 py-2 text-[12px] font-semibold text-white">
@@ -68,7 +68,7 @@ function WordDoc({ l }: { l: number }) {
       </div>
       <div
         className="flex items-center gap-2 border-b border-[#d5d8de] bg-white px-3 py-1.5 text-[11px]"
-        style={{ opacity: ramp(l, 0.8, 1.2) }}
+        style={{ opacity: ramp(l, 0.25, 0.5) }}
       >
         <span className="text-[#777]">Find</span>
         <span className="rounded border border-[#c9cdd4] px-1.5 py-0.5">Last customer</span>
@@ -103,8 +103,8 @@ const CHAT_REPLY =
 
 /** A generic AI chat window asked to write the quote: fluent, and guessed. */
 function AiChat({ l }: { l: number }) {
-  const typing = l >= 1 && l < 1.7;
-  const reply = CHAT_REPLY.slice(0, Math.max(0, Math.floor((l - 1.7) * 55)));
+  const typing = l >= 0.6 && l < 1;
+  const reply = CHAT_REPLY.slice(0, Math.max(0, Math.floor((l - 1) * 70)));
   return (
     <div className="w-[350px] overflow-hidden rounded-xl bg-[#17191f] text-white shadow-[0_24px_50px_-18px_rgba(11,22,38,0.55)] ring-1 ring-black/20">
       <div className="flex items-center gap-2 border-b border-white/10 px-3.5 py-2.5 text-[12px] font-semibold">
@@ -120,13 +120,13 @@ function AiChat({ l }: { l: number }) {
         </div>
         <div
           className="min-h-[92px] w-fit max-w-[92%] rounded-2xl rounded-bl-sm bg-white/10 px-3 py-2"
-          style={{ opacity: l >= 1 ? 1 : 0 }}
+          style={{ opacity: l >= 0.6 ? 1 : 0 }}
         >
           {typing ? <span className="tracking-[0.3em] text-white/60">•••</span> : reply}
         </div>
         <div
           className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-300"
-          style={{ opacity: ramp(l, 3.6, 4.1) }}
+          style={{ opacity: ramp(l, 2.5, 2.9) }}
         >
           Whose prices are those?
         </div>
@@ -151,7 +151,7 @@ function QuotingApp({ l }: { l: number }) {
         <span className="ml-auto font-normal text-white/70">New quote</span>
       </div>
       <div className="space-y-2 px-3.5 py-3 text-[12px]">
-        <div className="flex items-center justify-between rounded border border-[#d9dbe3] px-2.5 py-1.5" style={{ opacity: ramp(l, 0.4, 0.8) }}>
+        <div className="flex items-center justify-between rounded border border-[#d9dbe3] px-2.5 py-1.5" style={{ opacity: ramp(l, 0.15, 0.4) }}>
           <span className="text-[#777]">Template</span>
           <span className="font-semibold">Standard ▾</span>
         </div>
@@ -159,19 +159,19 @@ function QuotingApp({ l }: { l: number }) {
           <div
             key={label}
             className="flex items-center justify-between border-b border-[#eceef3] pb-1.5"
-            style={{ opacity: stagger(l, 0.9, 0.3, i, 0.3) }}
+            style={{ opacity: stagger(l, 0.35, 0.18, i, 0.2) }}
           >
             <span>{label}</span>
             <span className="tnum">{price}</span>
           </div>
         ))}
-        <div className="flex items-center justify-between text-[#9aa0ad]" style={{ opacity: ramp(l, 1.9, 2.3) }}>
+        <div className="flex items-center justify-between text-[#9aa0ad]" style={{ opacity: ramp(l, 0.9, 1.15) }}>
           <span>+ Add your own pricing rule</span>
           <span className="rounded bg-[#eef0f4] px-1.5 py-0.5 text-[10px] uppercase tracking-wide">Not available</span>
         </div>
         <div
           className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#b45309]"
-          style={{ opacity: ramp(l, 2.5, 3) }}
+          style={{ opacity: ramp(l, 0.95, 1.2) }}
         >
           Built for everyone. Not for you.
         </div>
@@ -201,10 +201,10 @@ function Problem({ t }: { t: number }) {
   const sheetOut = 1 - ramp(b, 0, 0.5);
   // The three ways people quote now arrive one after another, then the result.
   const d = T["1a"].dur;
-  const wordAt = d * 0.2;
-  const appAt = d * 0.38;
+  const wordAt = d * 0.36;
+  const appAt = d * 0.44;
   const chatAt = d * 0.56;
-  const pageAt = d * 0.76;
+  const pageAt = d * 0.78;
   const pageIn = ramp(l, pageAt, pageAt + 0.8);
   // The evening goes by while the quote gets fiddled with.
   const mins = Math.round(lerp(CLOCK_FROM, CLOCK_TO, ramp(l, 0.6, pageAt + 0.6)));

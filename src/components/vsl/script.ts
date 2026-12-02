@@ -54,14 +54,14 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "1a",
     chapter: "The quote you send now",
-    dur: 27,
-    vo: "If you run a service-based business, you probably quote in one of these ways. A spreadsheet you've reused from other jobs. A document template, where you go back, fill everything in by hand, and check it all again. Quoting software that's a bit generic, and was never built around your business. Or lately, an AI chatbot, which gives you an okay-looking quote with numbers you can't trust. Whichever it is, what goes out is one plain page that you've fiddled with for far too long.",
+    dur: 15,
+    vo: "If you're a service-based business, how are you quoting right now? An old spreadsheet, a Word template, generic software, or lately, an AI chatbot? Either way, you end up in the same place: one plain page that took way too long.",
   },
   {
     id: "1b",
     chapter: "The quote you send now",
     dur: 5.5,
-    vo: "And after all that time, it looks like every other quote your customer got.",
+    vo: "And it looks like every other quote your customer got.",
   },
   {
     id: "1c",

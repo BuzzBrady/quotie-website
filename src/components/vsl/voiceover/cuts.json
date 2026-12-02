@@ -7,11 +7,12 @@
     "matrixes,": "matrices,",
     "One,": "One:",
     "Two,": "Two:",
-    "Three,": "Three:"
+    "Three,": "Three:",
+    "place,": "place:"
   },
   "cuts": [
-    { "id": "1a", "take": "recordings/voiceover-take1.m4a", "from": 1.36, "to": 15.14 },
-    { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 15.8, "to": 18.86 },
+    { "id": "1a", "take": "recordings/scenes/01.m4a", "from": 1.34, "to": 14.76 },
+    { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 16.82, "to": 18.86 },
     { "id": "1c", "take": "recordings/voiceover-take1.m4a", "from": 20.42, "to": 40.52 },
     { "id": "2", "take": "recordings/voiceover-take1.m4a", "from": 41.46, "to": 51.7 },
     { "id": "3", "take": "recordings/voiceover-take1.m4a", "from": 54.34, "to": 65.34 },
