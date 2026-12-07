@@ -138,7 +138,7 @@ const PANEL = "absolute left-[480px] top-[104px] w-[710px]";
 function Sent({ t }: { t: number }) {
   const l = t - E.a;
   return (
-    <div className={PANEL} style={{ opacity: hold(t, E.a, E.b), top: 170 }}>
+    <div className={PANEL} style={{ opacity: hold(t, E.a, E.b), top: 150 }}>
       <Appear t={l} at={0.3}>
         <div className="font-jakarta text-[76px] font-extrabold leading-[1] tracking-[-0.045em] text-white">
           Nothing is
@@ -146,13 +146,18 @@ function Sent({ t }: { t: number }) {
           previewed.
         </div>
       </Appear>
-      <Appear t={l} at={1.8} className="mt-7 max-w-[660px]">
+      <Appear t={l} at={1.3} className="mt-3">
+        <div className="font-jakarta text-[44px] font-extrabold leading-[1] tracking-[-0.035em] text-brand-cyan">
+          Everything is dynamic.
+        </div>
+      </Appear>
+      <Appear t={l} at={2.6} className="mt-7 max-w-[660px]">
         <div className="text-[28px] leading-snug text-white/70">
           Your answers are sent to an engine{" "}
           <span className="mark-live text-white">built on your rules.</span>
         </div>
       </Appear>
-      <Appear t={l} at={3.6} className="mt-10">
+      <Appear t={l} at={4.2} className="mt-8">
         <Mono className="text-[12px] text-white/45">
           Not a live preview · Not AI · Same answers, same quote
         </Mono>

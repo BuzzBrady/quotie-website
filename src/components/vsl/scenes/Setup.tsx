@@ -30,12 +30,12 @@ const BUILDS = [
   { icon: FileText, name: "Your document templates", note: "Branded pages that fit each job" },
 ];
 
-function WeBuild({ t }: { t: number }) {
+export function WeBuild({ t }: { t: number }) {
   const l = t - T["2"].start;
   return (
     <>
       <Appear t={l} at={0.2} className="absolute left-[90px] top-[84px]">
-        <Mono className="text-[13px] text-ink-faint">Setup · done for you</Mono>
+        <Mono className="text-[13px] text-ink-faint">How you get one · done for you</Mono>
       </Appear>
 
       <Appear t={l} at={0.4} className="absolute left-[90px] top-[150px] w-[520px]">
@@ -63,7 +63,7 @@ function WeBuild({ t }: { t: number }) {
         <Appear t={l} at={3.7}>
           <Mono className="text-[11px] text-brand-blue">What we build from it</Mono>
         </Appear>
-        <div className="mt-4 border-t-2 border-ink">
+        <div className="mt-4 border-t-2 border-ink" style={{ borderColor: `rgba(11,22,38,${ramp(l, 3.7, 4.2)})` }}>
           {BUILDS.map((b, i) => {
             const at = 4.1 + i * 0.9;
             const fill = ramp(l, at + 0.2, at + 1);
@@ -337,7 +337,7 @@ export function VslPhone({ l, static: isStatic = false }: { l: number; static?: 
   );
 }
 
-function FillTheForm({ t }: { t: number }) {
+export function FillTheForm({ t }: { t: number }) {
   const l = t - T["3"].start;
   const sent = ramp(l, AT.create + 0.3, AT.create + 0.9);
   return (
@@ -353,7 +353,7 @@ function FillTheForm({ t }: { t: number }) {
         <Appear t={l} at={0.5}>
           <Mono className="text-[13px] text-brand-blue">Example · a solar installer</Mono>
           <div className="mt-4 font-jakarta text-[46px] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink">
-            Then you or your team <span className="mark-live">fill in a form.</span>
+            You or your team <span className="mark-live">fill in a form.</span>
           </div>
           <div className="mt-4 text-[20px] leading-relaxed text-ink-soft">
             On site, on a phone. Tap the answers, hit Create Quote.
@@ -390,14 +390,5 @@ function FillTheForm({ t }: { t: number }) {
         </Appear>
       </div>
     </>
-  );
-}
-
-export default function Setup({ t }: { t: number }) {
-  if (t >= T["3"].start) return <FillTheForm t={t} />;
-  return (
-    <div style={{ opacity: 1 - ramp(t, T["3"].start - 0.35, T["3"].start) }}>
-      <WeBuild t={t} />
-    </div>
   );
 }

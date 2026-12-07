@@ -70,22 +70,16 @@ const SEGMENTS: SegmentDef[] = [
     vo: "Welcome to Quotie. We've spent nearly two years building a different way to quote. Your own business logic, built into an engine that generates a full proposal for every job. Your scope, your options, your pricing, your past work, your reviews, your terms. All of it yours, in under thirty seconds.",
   },
   {
-    id: "2",
-    chapter: "We build it",
-    dur: 13,
-    vo: "Here's how it works. You tell us how you price a job and send us some quotes you've already done. We take it from there: your form, your pricing logic, your wording and all of your documents.",
-  },
-  {
     id: "3",
     chapter: "You fill in a form",
     dur: 13,
-    vo: "After that, you or your team fill in a form. Here's a simple example: a solar installer, a few questions, on a phone, on site. Then hit Create Quote.",
+    vo: "Here's what it looks like day to day. You or your team fill in a form. This is a simple example: a solar installer, a few questions, on a phone, on site. Then hit Create Quote.",
   },
   {
     id: "4a",
     chapter: "Your engine",
     dur: 7.5,
-    vo: "Nothing is previewed. Your answers go straight into a custom engine built on your rules, and it does three things.",
+    vo: "Nothing is previewed. Everything is dynamic. Your answers go straight into a custom engine built on your rules, and it does three things.",
   },
   {
     id: "4b",
@@ -116,6 +110,12 @@ const SEGMENTS: SegmentDef[] = [
     chapter: "Your engine",
     dur: 18.5,
     vo: "That example had three fields and three rules. A real build goes a lot further: price matrices, sections that repeat for every room, rules that depend on other rules, up to four options on one quote. However you actually price a job, that's what we build.",
+  },
+  {
+    id: "2",
+    chapter: "We build it",
+    dur: 13,
+    vo: "So how do you get one? You tell us how you price a job and send us some quotes you've already done. We take it from there: your form, your pricing logic, your wording and all of your documents.",
   },
   {
     id: "5",
