@@ -169,29 +169,51 @@ function fade(pcm) {
 
 /** Subtitle cues from the spoken words, relative to the start of the clip. */
 function cues(words, offset) {
-  const out = [];
+  const text = (ws) => ws.map((w) => w.text).join(" ");
+  // 1. Sentences: split at full stops and at clear pauses.
+  const sentences = [];
   let cur = [];
-  const len = () => cur.map((w) => w.text).join(" ").length;
-  const flush = () => {
-    if (!cur.length) return;
-    out.push({
-      at: Math.max(0, +(cur[0].start - offset).toFixed(2)),
-      end: +(cur[cur.length - 1].end - offset).toFixed(2),
-      text: cur.map((w) => w.text).join(" "),
-    });
-    cur = [];
-  };
   words.forEach((w, i) => {
-    // Let a cue run slightly long rather than strand the last word of a sentence.
-    const room = /[.?!]$/.test(w.text) ? MAX_CUE + 12 : MAX_CUE;
-    if (cur.length && len() + 1 + w.text.length > room) flush();
     cur.push(w);
     const next = words[i + 1];
-    const sentenceEnd = /[.?!]$/.test(w.text) && len() > 24;
-    const clauseEnd = /[,:;]$/.test(w.text) && len() > MAX_CUE * 0.6;
-    const pause = next && next.start - w.end > 0.6;
-    if (!next || sentenceEnd || clauseEnd || pause) flush();
+    if (!next || /[.?!]$/.test(w.text) || next.start - w.end > 0.6) {
+      sentences.push(cur);
+      cur = [];
+    }
   });
+  // 2. A very short sentence joins the next one when both fit on a cue.
+  const merged = [];
+  for (const sen of sentences) {
+    const prev = merged[merged.length - 1];
+    if (prev && text(prev).length < 24 && text(prev).length + 1 + text(sen).length <= MAX_CUE) prev.push(...sen);
+    else merged.push([...sen]);
+  }
+  // 3. A long sentence splits into even parts, at a comma or colon when one is near the even point.
+  const parts = [];
+  const split = (ws) => {
+    const total = text(ws).length;
+    if (total <= MAX_CUE + 12 || ws.length < 2) return parts.push(ws);
+    const n = Math.ceil(total / MAX_CUE);
+    const ideal = total / n;
+    let best = 1;
+    let bestScore = Infinity;
+    for (let i = 1; i < ws.length; i++) {
+      const at = text(ws.slice(0, i)).length;
+      const score = Math.abs(at - ideal) - (/[,:;]$/.test(ws[i - 1].text) ? 14 : 0);
+      if (score < bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    parts.push(ws.slice(0, best));
+    split(ws.slice(best));
+  };
+  merged.forEach(split);
+  const out = parts.map((ws) => ({
+    at: Math.max(0, +(ws[0].start - offset).toFixed(2)),
+    end: +(ws[ws.length - 1].end - offset).toFixed(2),
+    text: text(ws),
+  }));
   // Each cue stays up until the next one starts.
   out.forEach((c, i) => {
     if (out[i + 1]) c.end = out[i + 1].at;
