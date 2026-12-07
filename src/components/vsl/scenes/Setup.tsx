@@ -30,6 +30,9 @@ const BUILDS = [
   { icon: FileText, name: "Your document templates", note: "Branded pages that fit each job" },
 ];
 
+// When each built thing ticks in, timed to the recording ("your form, your pricing logic, ...").
+const BUILD_AT = [10, 10.6, 11.6, 12.4];
+
 export function WeBuild({ t }: { t: number }) {
   const l = t - T["2"].start;
   return (
@@ -46,7 +49,7 @@ export function WeBuild({ t }: { t: number }) {
           </div>
           <div className="mt-5 border-t border-rule">
             {RULES.map((r, i) => (
-              <Appear key={r} t={l} at={0.9 + i * 0.7} y={8}>
+              <Appear key={r} t={l} at={2.9 + i * 0.6} y={8}>
                 <div className="flex gap-3 border-b border-rule py-3.5 text-[17px] leading-snug text-ink-soft">
                   <span className="font-jakarta text-[26px] font-extrabold leading-none text-rule-strong">
                     &ldquo;
@@ -60,13 +63,13 @@ export function WeBuild({ t }: { t: number }) {
       </Appear>
 
       <div className="absolute left-[690px] top-[150px] w-[500px]">
-        <Appear t={l} at={3.7}>
+        <Appear t={l} at={8.3}>
           <Mono className="text-[11px] text-brand-blue">What we build from it</Mono>
         </Appear>
-        <div className="mt-4 border-t-2 border-ink" style={{ borderColor: `rgba(11,22,38,${ramp(l, 3.7, 4.2)})` }}>
+        <div className="mt-4 border-t-2 border-ink" style={{ borderColor: `rgba(11,22,38,${ramp(l, 8.3, 8.8)})` }}>
           {BUILDS.map((b, i) => {
-            const at = 4.1 + i * 0.9;
-            const fill = ramp(l, at + 0.2, at + 1);
+            const at = BUILD_AT[i];
+            const fill = ramp(l, at + 0.2, at + 0.8);
             const Icon = b.icon;
             return (
               <Appear key={b.name} t={l} at={at} y={8}>
@@ -97,7 +100,7 @@ export function WeBuild({ t }: { t: number }) {
             );
           })}
         </div>
-        <Appear t={l} at={8.4} className="mt-5">
+        <Appear t={l} at={13.2} className="mt-5">
           <Mono className="text-[12px] text-ink-faint">Built and tested by the Quotie team</Mono>
         </Appear>
       </div>

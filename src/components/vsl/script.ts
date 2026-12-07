@@ -114,8 +114,8 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "2",
     chapter: "We build it",
-    dur: 13,
-    vo: "So how do you get one? You tell us how you price a job and send us some quotes you've already done. We take it from there: your form, your pricing logic, your wording and all of your documents.",
+    dur: 14,
+    vo: "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents.",
   },
   {
     id: "5",
