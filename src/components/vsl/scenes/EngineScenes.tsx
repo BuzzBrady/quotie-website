@@ -29,7 +29,7 @@ const E = {
 
 const JOBS = [
   { n: "01", title: "Calculations", start: E.b, end: E.c },
-  { n: "02", title: "Text building", start: E.c, end: E.d },
+  { n: "02", title: "Text & image building", start: E.c, end: E.d },
   { n: "03", title: "Page rendering", start: E.d, end: E.e },
 ];
 
@@ -225,6 +225,21 @@ function typed(text: string, l: number, at: number, cps = 70) {
   return text.slice(0, Math.max(0, Math.floor((l - at) * cps)));
 }
 
+/** A stand-in product photo (drawn, no brand) that the engine places beside the battery paragraph. */
+function BatteryPhoto({ p }: { p: number }) {
+  return (
+    <div className="w-[132px] shrink-0" style={{ opacity: p, transform: `translateY(${(1 - p) * 8}px)` }}>
+      <div className="flex h-[84px] items-center justify-center rounded-md bg-white/[0.06] ring-1 ring-brand-cyan/60">
+        <div className="relative h-[62px] w-[40px] rounded-[5px] bg-white/85">
+          <span className="absolute left-[6px] right-[6px] top-[8px] h-[3px] rounded-full bg-brand-cyan" />
+          <span className="absolute bottom-[7px] left-[6px] h-[4px] w-[12px] rounded-full bg-deep/30" />
+        </div>
+      </div>
+      <Mono className="mt-1.5 block text-[10px] text-brand-cyan">Photo placed in</Mono>
+    </div>
+  );
+}
+
 function TextBuilding({ t }: { t: number }) {
   const l = t - E.c;
   const blocks = [
@@ -236,9 +251,9 @@ function TextBuilding({ t }: { t: number }) {
   const leftOut = scopeText("install", single);
   return (
     <div className={PANEL} style={{ opacity: hold(t, E.c, E.d) }}>
-      <PanelTitle n="02" title="Text building" />
+      <PanelTitle n="02" title="Text and image building" />
       <Appear t={l} at={0.5}>
-        <Rule when="Battery is not None" then={["Write the battery and backup circuit paragraph"]} />
+        <Rule when="Battery is not None" then={["Write the battery and backup circuit paragraph", "Place the battery photo beside it"]} />
       </Appear>
       <Appear t={l} at={1.2} className="mt-5">
         <Mono className="text-[11px] text-white/45">Scope of works</Mono>
@@ -247,12 +262,15 @@ function TextBuilding({ t }: { t: number }) {
             const text = typed(b.text, l, b.at);
             const mark = b.id === "battery";
             return (
-              <p key={b.id} className="min-h-[27px] text-[18px] leading-[1.45] text-white/85">
-                <span className={mark ? "mark-live text-white" : ""}>{text}</span>
-                {mark && l > b.at + 1.4 && (
-                  <Mono className="ml-3 text-[10px] text-brand-cyan">Written in</Mono>
-                )}
-              </p>
+              <div key={b.id} className="flex items-start gap-5">
+                <p className="min-h-[27px] flex-1 text-[18px] leading-[1.45] text-white/85">
+                  <span className={mark ? "mark-live text-white" : ""}>{text}</span>
+                  {mark && l > b.at + 1.4 && (
+                    <Mono className="ml-3 text-[10px] text-brand-cyan">Written in</Mono>
+                  )}
+                </p>
+                {mark && <BatteryPhoto p={ramp(l, b.at + 1.5, b.at + 2)} />}
+              </div>
             );
           })}
           <Appear t={l} at={5.9} y={0}>
