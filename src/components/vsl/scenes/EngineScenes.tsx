@@ -1,7 +1,7 @@
-import { ArrowRight, Check, Equals } from "@phosphor-icons/react/dist/ssr";
+import { ArrowBendRightDown, ArrowRight, Check, Equals } from "@phosphor-icons/react/dist/ssr";
 import { VERTICALS, type Selections } from "@/components/sections/live-demo/demoData";
 import { T } from "../script";
-import { Appear, Count, Mono, fmt, hold, ramp, stagger } from "../anim";
+import { Appear, Count, Mono, fmt, glide, hold, lerp, ramp, stagger } from "../anim";
 
 /**
  * 4a–4f and 5 — the engine. Same solar demo data as the hero and the
@@ -458,51 +458,156 @@ function Finished({ t }: { t: number }) {
   );
 }
 
-const MORE_RULES: [string, string][] = [
-  ["Matrix", "Panel brand × system size sets the unit price"],
-  ["Repeat", "One section for every room or wet area"],
-  ["When", "Roof pitch over 30° → steep-roof labour"],
-  ["When", "More than 40 km out → travel is charged"],
-  ["Filter", "Inverter brand decides which batteries can be offered"],
-  ["Minimum", "A job total never drops under your minimum"],
-  ["Margin", "A different margin for each job type"],
-  ["Rebate", "Rebates worked out and shown as their own line"],
-  ["Options", "Up to four options on one quote"],
-  ["Text", "Exclusions written only when they apply"],
-  ["Pages", "Spec sheets attached for the products quoted"],
-  ["Template", "More than one quote template per business"],
+// The example's three questions, then what a real build's form looks like: 25 fields
+// across five sections. Sample values only.
+const BIG_FORM: { section: string; fields: [string, string][] }[] = [
+  {
+    section: "System",
+    fields: [
+      ["System size", "10kW"],
+      ["Storeys", "Double"],
+      ["Battery", "10kWh"],
+      ["Inverter brand", "Brand A"],
+      ["Panel range", "Premium"],
+    ],
+  },
+  {
+    section: "Site",
+    fields: [
+      ["Roof type", "Tile"],
+      ["Roof pitch", "22\u00B0"],
+      ["Access", "Rear lane"],
+      ["Switchboard", "Upgrade"],
+      ["Distance", "46 km"],
+    ],
+  },
+  {
+    section: "Electrical",
+    fields: [
+      ["Phases", "3-phase"],
+      ["Meter", "Smart"],
+      ["Export limit", "5 kW"],
+      ["EV charger", "Yes"],
+      ["Backup circuits", "3"],
+    ],
+  },
+  {
+    section: "Options",
+    fields: [
+      ["Option A", "6.6kW"],
+      ["Option B", "10kW"],
+      ["Option C", "10kW + battery"],
+      ["Option D", "13kW + battery"],
+      ["Rebate", "Applied"],
+    ],
+  },
+  {
+    section: "Job",
+    fields: [
+      ["Margin tier", "Standard"],
+      ["Travel zone", "Zone 2"],
+      ["Lead source", "Referral"],
+      ["Site visit", "Done"],
+      ["Install window", "2 days"],
+    ],
+  },
 ];
+const FIELD_COUNT = BIG_FORM.reduce((n, sec) => n + sec.fields.length, 0);
+const FURTHER = ["Price matrices", "Sections that repeat", "Rules that depend on rules", "Up to four options"];
+
+// Scene timings in seconds: three questions held close up, then the pull-back.
+const ZOOM_AT = 2.6;
+const ZOOM_END = 4.0;
+const FURTHER_AT = [6.4, 7.6, 9.2, 10.8];
+const CLOSING_AT = 12.2;
+const ZOOM = 2.25;
 
 function MuchFurther({ t }: { t: number }) {
   const l = t - E.f;
+  const z = glide(l, ZOOM_AT, ZOOM_END);
+  const scale = lerp(ZOOM, 1, z);
+  const shown = Math.round(lerp(3, FIELD_COUNT, ramp(l, ZOOM_AT + 0.3, ZOOM_AT + 0.3 + 22 * 0.11)));
+  let order = 0;
   return (
-    <div className="absolute left-[90px] right-[90px] top-[64px]" style={{ opacity: hold(t, E.f, T["4f"].end) }}>
-      <Appear t={l} at={0.3}>
+    <div className="absolute inset-0" style={{ opacity: hold(t, E.f, T["4f"].end) }}>
+      <Appear t={l} at={0.3} className="absolute left-[90px] right-[90px] top-[56px]">
         <Mono className="text-[12px] text-brand-cyan">This was a simple example</Mono>
-        <div className="mt-3 font-jakarta text-[46px] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
-          That was three rules.{" "}
-          <span style={{ opacity: ramp(l, 2.2, 2.8) }}>
+        <div className="mt-3 font-jakarta text-[44px] font-extrabold leading-[1.05] tracking-[-0.035em] text-white">
+          That was three questions.{" "}
+          <span style={{ opacity: ramp(l, ZOOM_AT - 0.2, ZOOM_AT + 0.4) }}>
             A real build goes <span className="mark-live">a lot further.</span>
           </span>
         </div>
       </Appear>
-      <div className="mt-8 grid grid-cols-2 gap-x-12 border-t border-deep-rule">
-        {MORE_RULES.map(([kind, text], i) => (
-          <div
-            key={text}
-            className="flex items-baseline gap-4 border-b border-deep-rule py-[10px]"
-            style={{ opacity: stagger(l, 3.6, 0.55, i, 0.4) }}
+
+      {/* Label with an arrow down onto the form, once it has pulled back. */}
+      <div
+        className="absolute right-[90px] top-[176px] flex items-center gap-3"
+        style={{ opacity: ramp(l, 0.6, 1) }}
+      >
+        <span
+          className="flex items-center gap-2 font-jakarta text-[17px] font-bold text-white"
+          style={{ opacity: ramp(l, ZOOM_END + 0.2, ZOOM_END + 0.7) }}
+        >
+          Your custom quote form
+          <ArrowBendRightDown weight="bold" className="h-5 w-5 text-brand-cyan" />
+        </span>
+        <span className="font-mono text-[13px] uppercase tracking-[0.14em] text-brand-cyan tnum">
+          {shown} fields
+        </span>
+      </div>
+
+      {/* One wide form. It starts zoomed in on its first three questions and pulls back. */}
+      <div
+        className="absolute left-[90px] top-[214px] w-[1100px] origin-top-left"
+        style={{ transform: `scale(${scale})`, opacity: ramp(l, 0.5, 1) }}
+      >
+        <div className="grid grid-cols-5 gap-x-5 rounded-lg border border-deep-rule bg-deep-2 px-5 py-4">
+          {BIG_FORM.map((sec, c) => (
+            <div key={sec.section}>
+              <div
+                className="border-b border-deep-rule pb-1.5 font-jakarta text-[13px] font-bold text-white"
+                style={{ opacity: c === 0 ? 1 : ramp(l, ZOOM_AT + 0.2 + c * 0.35, ZOOM_AT + 0.6 + c * 0.35) }}
+              >
+                {sec.section}
+              </div>
+              {sec.fields.map(([label, value], r) => {
+                const first = c === 0 && r < 3;
+                const o = first ? stagger(l, 0.8, 0.35, r, 0.3) : stagger(l, ZOOM_AT + 0.3, 0.11, order++, 0.3);
+                return (
+                  <div key={label} className="mt-2" style={{ opacity: o }}>
+                    <div className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/45">{label}</div>
+                    <div
+                      className="mt-0.5 rounded border px-2 py-1 text-[11.5px] text-white"
+                      style={{
+                        borderColor: first ? "rgba(57,185,229,0.7)" : "rgba(255,255,255,0.14)",
+                        background: first ? "rgba(57,185,229,0.12)" : "rgba(255,255,255,0.04)",
+                      }}
+                    >
+                      {value}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="absolute left-[90px] right-[90px] top-[548px] flex gap-3">
+        {FURTHER.map((f, i) => (
+          <span
+            key={f}
+            className="rounded-md border border-brand-cyan/50 px-3.5 py-2 font-jakarta text-[17px] font-bold text-white"
+            style={{ opacity: ramp(l, FURTHER_AT[i], FURTHER_AT[i] + 0.4) }}
           >
-            <span className="w-[86px] shrink-0 font-mono text-[12px] uppercase tracking-[0.12em] text-brand-cyan">
-              {kind}
-            </span>
-            <span className="text-[18px] text-white/85">{text}</span>
-          </div>
+            {f}
+          </span>
         ))}
       </div>
-      <Appear t={l} at={12.2} className="mt-8">
+      <Appear t={l} at={CLOSING_AT} className="absolute left-[90px] top-[622px]">
         <div className="font-jakarta text-[28px] font-bold tracking-[-0.02em] text-white">
-          However you actually price a job, that&apos;s what we build.
+          A lot of moving parts. <span className="mark-live">That&apos;s why we call it an engine.</span>
         </div>
       </Appear>
     </div>
