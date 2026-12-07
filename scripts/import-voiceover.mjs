@@ -257,7 +257,11 @@ function cut(cutsFile) {
     execFileSync("afconvert", ["-f", "m4af", "-d", "aac", "-b", "128000", wav, out]);
     rmSync(wav);
 
-    const words = wordCache.get(c.take).filter((w) => w.start >= c.from - 0.05 && w.end <= c.to + 0.05);
+    // A cut can carry its own "fixes" for words that are only wrong in this line.
+    const words = wordCache
+      .get(c.take)
+      .filter((w) => w.start >= c.from - 0.05 && w.end <= c.to + 0.05)
+      .map((w) => ({ ...w, text: c.fixes?.[w.text] ?? w.text }));
     const dur = +(to - from).toFixed(2);
     // A cut can start mid-sentence in the take; the line still starts with a capital.
     if (words[0]) words[0] = { ...words[0], text: words[0].text[0].toUpperCase() + words[0].text.slice(1) };

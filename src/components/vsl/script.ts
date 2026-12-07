@@ -73,7 +73,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "3",
     chapter: "You fill in a form",
     dur: 13,
-    vo: "Here's what it looks like day to day. You or your team fill in a form. This is a simple example: a solar installer, a few questions, on a phone, on site. Then hit Create Quote.",
+    vo: "So, here's what that looks like day to day. You or your team fill in a form. This is a simple example: a solar installer. A few questions on a phone, on site, then hit Create Quote.",
   },
   {
     id: "4a",

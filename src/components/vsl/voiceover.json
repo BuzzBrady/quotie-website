@@ -3,7 +3,7 @@
   "model": null,
   "clips": {
     "2": {
-      "src": "/vsl/vo/2.m4a?v=mxdw9hud",
+      "src": "/vsl/vo/2.m4a?v=mxdwmoyp",
       "dur": 10.5,
       "text": "Now, here's how it works. You tell us how you'd price a job, maybe send us a few quotes. We'll build your form, your pricing logic, your wording, and all of your documents.",
       "cues": [
@@ -25,34 +25,34 @@
       ]
     },
     "3": {
-      "src": "/vsl/vo/3.m4a?v=mxdw9hw0",
-      "dur": 11.26,
-      "text": "After that, you or your team fill in a form. Here's a simple example, a solar installer. A few questions on a phone on site, then hit Create Quote.",
+      "src": "/vsl/vo/3.m4a?v=mxdwmp37",
+      "dur": 11.42,
+      "text": "So, here's what that looks like day to day. You or your team fill in a form. This is a simple example, a solar installer. A few questions on a phone, on site, then hit Create Quote.",
       "cues": [
         {
           "at": 0.08,
-          "end": 4,
-          "text": "After that, you or your team fill in a form."
+          "end": 2.96,
+          "text": "So, here's what that looks like day to day."
         },
         {
-          "at": 4,
-          "end": 7.02,
-          "text": "Here's a simple example, a solar installer."
+          "at": 2.96,
+          "end": 5,
+          "text": "You or your team fill in a form."
         },
         {
-          "at": 7.02,
-          "end": 10.08,
-          "text": "A few questions on a phone on site,"
+          "at": 5,
+          "end": 7.7,
+          "text": "This is a simple example, a solar installer."
         },
         {
-          "at": 10.08,
-          "end": 11.08,
-          "text": "then hit Create Quote."
+          "at": 7.7,
+          "end": 11.24,
+          "text": "A few questions on a phone, on site, then hit Create Quote."
         }
       ]
     },
     "1a": {
-      "src": "/vsl/vo/1a.m4a?v=mxdw9hkv",
+      "src": "/vsl/vo/1a.m4a?v=mxdwmon4",
       "dur": 17.38,
       "text": "If you guys run a service-based business, I can probably guess how you quote right now. It's a spreadsheet or a Word template or some generic software that's built for everyone. Maybe lately it's an AI chatbot. Whichever it is, you end up in the same place: one plain page that took way too long to get right.",
       "cues": [
@@ -84,7 +84,7 @@
       ]
     },
     "1b": {
-      "src": "/vsl/vo/1b.m4a?v=mxdw9hp3",
+      "src": "/vsl/vo/1b.m4a?v=mxdwmot0",
       "dur": 2.3,
       "text": "And it looks like every other quote your customer got.",
       "cues": [
@@ -96,7 +96,7 @@
       ]
     },
     "1c": {
-      "src": "/vsl/vo/1c.m4a?v=mxdw9hsk",
+      "src": "/vsl/vo/1c.m4a?v=mxdwmox2",
       "dur": 17.98,
       "text": "Welcome to Quotie. We've spent nearly two years building a different way to quote. Your own business logic built into a custom engine that generates a full proposal for every job. Your scope, your options, your pricing, your past work, your reviews, your terms, everything bundled into one nice proposal.",
       "cues": [
@@ -133,7 +133,7 @@
       ]
     },
     "4a": {
-      "src": "/vsl/vo/4a.m4a?v=mxdw9hx8",
+      "src": "/vsl/vo/4a.m4a?v=mxdwmp4o",
       "dur": 5.8,
       "text": "Nothing is previewed. Your answers go straight into a custom engine built on your rules, and it does three things.",
       "cues": [
@@ -155,7 +155,7 @@
       ]
     },
     "4b": {
-      "src": "/vsl/vo/4b.m4a?v=mxdw9hyu",
+      "src": "/vsl/vo/4b.m4a?v=mxdwmp6q",
       "dur": 10.08,
       "text": "One: calculations. Double storey, so labour moves to the two-storey rate. Any additional equipment like harnessing gear or an EWP hire goes in as well.",
       "cues": [
@@ -172,7 +172,7 @@
       ]
     },
     "4c": {
-      "src": "/vsl/vo/4c.m4a?v=mxdw9hzx",
+      "src": "/vsl/vo/4c.m4a?v=mxdwmp8l",
       "dur": 5.12,
       "text": "Two: text. Battery selected, so the backup circuit goes into the scope of works.",
       "cues": [
@@ -189,7 +189,7 @@
       ]
     },
     "4d": {
-      "src": "/vsl/vo/4d.m4a?v=mxdw9i1c",
+      "src": "/vsl/vo/4d.m4a?v=mxdwmpai",
       "dur": 8.4,
       "text": "Three: pages. Battery quoted, so the battery spec and warranty pages go in. No battery, no battery pages.",
       "cues": [
@@ -206,7 +206,7 @@
       ]
     },
     "4e": {
-      "src": "/vsl/vo/4e.m4a?v=mxdw9i2f",
+      "src": "/vsl/vo/4e.m4a?v=mxdwmpc0",
       "dur": 4.02,
       "text": "And a fully fleshed out multi-page proposal comes back.",
       "cues": [
@@ -218,7 +218,7 @@
       ]
     },
     "4f": {
-      "src": "/vsl/vo/4f.m4a?v=mxdw9i4b",
+      "src": "/vsl/vo/4f.m4a?v=mxdwmped",
       "dur": 12.48,
       "text": "That example had three fields and three rules. A real build goes a lot further. Full matrices, sections that repeat for every room, rules that depend on other rules, up to four options on one quote.",
       "cues": [
