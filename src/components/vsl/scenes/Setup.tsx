@@ -399,10 +399,11 @@ export function FillTheForm({ t }: { t: number }) {
 /* 2b — not one-and-done: a few rounds with the business until it's right */
 
 const ROUNDS = [
-  { n: "01", name: "First build", note: "Built from your pricing session and your past quotes" },
-  { n: "02", name: "You review it", note: "\u201CTravel should start at 30 km, not 40.\u201D" },
-  { n: "03", name: "We adjust", note: "Rule changed, tested again" },
-  { n: "04", name: "Go live", note: "Your team trained and quoting" },
+  { n: "01", name: "Build", note: "From your pricing session and your past quotes" },
+  { n: "02", name: "Review", note: "\u201CTravel should start at 30 km, not 40.\u201D" },
+  { n: "03", name: "Adjust", note: "Rule changed, tested again" },
+  { n: "04", name: "Repeat 1 to 3 until it\u2019s right", note: "As many rounds as it takes" },
+  { n: "05", name: "Go live", note: "Your team trained and quoting" },
 ];
 
 function WithYou({ t }: { t: number }) {
@@ -434,7 +435,7 @@ function WithYou({ t }: { t: number }) {
             const done = ramp(l, at + step * 0.6, at + step * 0.6 + 0.3);
             return (
               <Appear key={r.n} t={l} at={at} y={8}>
-                <div className="flex items-center gap-4 border-b border-rule py-[18px]">
+                <div className="flex items-center gap-4 border-b border-rule py-[13px]">
                   <span className="w-7 font-mono text-[13px] text-brand-blue tnum">{r.n}</span>
                   <div className="min-w-0 flex-1">
                     <div className="font-jakarta text-[22px] font-bold tracking-[-0.02em] text-ink">{r.name}</div>
@@ -452,7 +453,7 @@ function WithYou({ t }: { t: number }) {
           })}
         </div>
         <Appear t={l} at={T["2b"].dur - 1.8} className="mt-5">
-          <Mono className="text-[12px] text-brand-blue">New logic, new materials: we keep it up to date with you</Mono>
+          <Mono className="text-[12px] text-brand-blue">New logic, new materials: we update it with you</Mono>
         </Appear>
       </div>
     </>
