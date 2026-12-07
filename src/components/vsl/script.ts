@@ -79,7 +79,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "4a",
     chapter: "Your engine",
     dur: 7.5,
-    vo: "Nothing is previewed. Everything is dynamic. Your answers go straight into a custom engine built on your rules, and it does three things.",
+    vo: "Nothing here is previewed. Everything is truly dynamic. Your answers go straight into a custom engine built on your rules, and it does three things.",
   },
   {
     id: "4b",
