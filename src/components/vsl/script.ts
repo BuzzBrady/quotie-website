@@ -109,7 +109,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "4f",
     chapter: "Your engine",
     dur: 18.5,
-    vo: "That example had three questions. A real build goes a lot further. This is what your custom quote form can look like. The size and the brand set the price. A steep roof or a long drive adds to it. One answer changes what gets asked next. And you can put up to four options on the one quote. That's why we call it an engine. There are a lot of moving parts, and a lot of moving logic.",
+    vo: "That simple solar example had three questions. A real build goes a lot further than that. This is what your custom quote form can look like. The size and the brand set the price. A steep roof or a long drive adds to it. One answer changes what gets asked next. And you can put up to four options on the one quote. That's why we call it an engine. It's all of your pricing logic, working together.",
   },
   {
     id: "2",
