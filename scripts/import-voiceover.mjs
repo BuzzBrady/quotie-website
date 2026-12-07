@@ -126,11 +126,21 @@ function wavFile(pcm) {
   return Buffer.concat([h, pcm]);
 }
 
-const VOICE_TARGET_DB = -27; // average level every take is brought to, so takes match
+const VOICE_TARGET_DB = -27; // speech level every clip is brought to, so clips match
+/** Level of the spoken parts only: 50ms frames within 20 dB of the loudest, so pauses don't count. */
 const rmsOf = (pcm) => {
-  let sum = 0;
-  for (let i = 0; i < pcm.length - 1; i += 2) sum += pcm.readInt16LE(i) ** 2;
-  return Math.sqrt(sum / Math.max(1, pcm.length / 2));
+  const W = Math.floor(RATE * 0.05);
+  const n = Math.floor(pcm.length / 2);
+  const frames = [];
+  for (let k = 0; k + W <= n; k += W) {
+    let sum = 0;
+    for (let j = 0; j < W; j++) sum += pcm.readInt16LE((k + j) * 2) ** 2;
+    frames.push(sum / W);
+  }
+  if (frames.length === 0) return 1;
+  const gate = Math.max(...frames) / 100;
+  const spoken = frames.filter((f) => f >= gate);
+  return Math.sqrt(spoken.reduce((a, f) => a + f, 0) / spoken.length);
 };
 
 /** Apply gain with a soft ceiling, so louder peaks round off instead of clipping. */
@@ -202,16 +212,9 @@ function cut(cutsFile) {
   const pcmCache = new Map();
   const wordCache = new Map();
 
-  // One gain per take, from the average level of the parts of it we use.
-  const gainFor = (take) => {
-    const pcm = pcmCache.get(take);
-    const used = cuts.filter((c) => c.take === take);
-    const joined = Buffer.concat(
-      used.map((c) => pcm.subarray(Math.floor(c.from * RATE) * 2, Math.floor(c.to * RATE) * 2)),
-    );
-    return (32768 * 10 ** (VOICE_TARGET_DB / 20)) / Math.max(1, rmsOf(joined));
-  };
-  const gains = new Map();
+  // One gain per clip, from the level of its spoken parts, so clips cut from
+  // different takes (or quieter stretches of one take) all sit at the same volume.
+  const gainFor = (pcm) => (32768 * 10 ** (VOICE_TARGET_DB / 20)) / Math.max(1, rmsOf(pcm));
 
   for (const c of cuts) {
     if (!pcmCache.has(c.take)) {
@@ -223,10 +226,8 @@ function cut(cutsFile) {
     const pcm = pcmCache.get(c.take);
     const from = Math.max(0, c.from - PAD_BEFORE);
     const to = Math.min(pcm.length / 2 / RATE, c.to + PAD_AFTER);
-    if (!gains.has(c.take)) gains.set(c.take, gainFor(c.take));
-    const slice = fade(
-      level(pcm.subarray(Math.floor(from * RATE) * 2, Math.floor(to * RATE) * 2), gains.get(c.take)),
-    );
+    const raw = pcm.subarray(Math.floor(from * RATE) * 2, Math.floor(to * RATE) * 2);
+    const slice = fade(level(raw, gainFor(raw)));
 
     const wav = join(tmpdir(), `vsl-${c.id}-${process.pid}.wav`);
     writeFileSync(wav, wavFile(slice));
