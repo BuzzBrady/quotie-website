@@ -314,17 +314,19 @@ function Problem({ t }: { t: number }) {
 
 /* 1c — welcome, and what a Quotie proposal looks like page by page */
 
-const WELCOME = 3.2;
+// When each proposal page comes up, in seconds into a scene 18.9s long (it scales with
+// the scene). Set from the recording: the cover holds while the engine is described,
+// then each page lands as it is named ("your scope, your options, ...").
+const PAGE_AT = [4.2, 9.9, 10.85, 11.75, 12.8, 13.8, 14.8];
+const PAGE_AT_DUR = 18.9;
 
 function Welcome({ t }: { t: number }) {
   const l = t - T["1c"].start;
-  const per = (T["1c"].dur - WELCOME - 0.4) / PROPOSAL_PAGES.length;
+  const starts = PAGE_AT.map((s) => (s * T["1c"].dur) / PAGE_AT_DUR);
+  const WELCOME = starts[0];
   const logo = hold(l, 0, WELCOME, 0.45);
   const body = ramp(l, WELCOME, WELCOME + 0.5);
-  const current = Math.min(
-    PROPOSAL_PAGES.length - 1,
-    Math.max(0, Math.floor((l - WELCOME) / per)),
-  );
+  const current = Math.max(0, starts.filter((s) => l >= s).length - 1);
 
   return (
     <>
@@ -387,10 +389,10 @@ function Welcome({ t }: { t: number }) {
       </div>
 
       {PROPOSAL_PAGES.map(({ name, Page }, i) => {
-        const a = WELCOME + i * per;
+        const a = starts[i];
         const last = i === PROPOSAL_PAGES.length - 1;
-        const inP = ramp(l, a, a + 0.5);
-        const outP = last ? 0 : ramp(l, a + per, a + per + 0.4);
+        const inP = ramp(l, a, a + 0.3);
+        const outP = last ? 0 : ramp(l, starts[i + 1], starts[i + 1] + 0.3);
         const o = Math.min(inP, 1 - outP);
         if (o <= 0) return null;
         return (
