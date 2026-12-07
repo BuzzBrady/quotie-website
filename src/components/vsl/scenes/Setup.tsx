@@ -406,9 +406,11 @@ const ROUNDS = [
   { n: "05", name: "Go live", note: "Your team trained and quoting" },
 ];
 
+// When each round comes up, timed to the recording ("we build it, you review it, ...").
+const ROUND_AT = [5.5, 6.5, 7.3, 8.5, 10.5];
+
 function WithYou({ t }: { t: number }) {
   const l = t - T["2b"].start;
-  const step = (T["2b"].dur - 3.2) / ROUNDS.length;
   return (
     <>
       <Appear t={l} at={0.2} className="absolute left-[90px] top-[84px]">
@@ -420,19 +422,19 @@ function WithYou({ t }: { t: number }) {
           <br />
           <span className="mark-live">one-and-done.</span>
         </div>
-        <div className="mt-6 text-[21px] leading-relaxed text-ink-soft">
+        <div className="mt-6 text-[21px] leading-relaxed text-ink-soft" style={{ opacity: ramp(l, 2.7, 3.2) }}>
           Every business prices a bit differently, so we go back and forth with you until it&apos;s right.
         </div>
       </Appear>
 
       <div className="absolute left-[690px] top-[150px] w-[500px]">
-        <Appear t={l} at={0.8}>
+        <Appear t={l} at={5.1}>
           <Mono className="text-[11px] text-brand-blue">A few rounds, together</Mono>
         </Appear>
-        <div className="mt-4 border-t-2 border-ink" style={{ borderColor: `rgba(11,22,38,${ramp(l, 0.8, 1.3)})` }}>
+        <div className="mt-4 border-t-2 border-ink" style={{ borderColor: `rgba(11,22,38,${ramp(l, 5.1, 5.5)})` }}>
           {ROUNDS.map((r, i) => {
-            const at = 1.2 + i * step;
-            const done = ramp(l, at + step * 0.6, at + step * 0.6 + 0.3);
+            const at = ROUND_AT[i];
+            const done = ramp(l, at + 0.5, at + 0.8);
             return (
               <Appear key={r.n} t={l} at={at} y={8}>
                 <div className="flex items-center gap-4 border-b border-rule py-[13px]">
@@ -452,7 +454,7 @@ function WithYou({ t }: { t: number }) {
             );
           })}
         </div>
-        <Appear t={l} at={T["2b"].dur - 1.8} className="mt-5">
+        <Appear t={l} at={12.1} className="mt-5">
           <Mono className="text-[12px] text-brand-blue">New logic, new materials: we update it with you</Mono>
         </Appear>
       </div>

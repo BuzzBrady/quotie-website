@@ -120,8 +120,8 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "2b",
     chapter: "We build it",
-    dur: 13,
-    vo: "And it isn't one-and-done. Every business prices a bit differently, so we go back and forth with you until it's right. And because your business keeps evolving, with new logic and new materials, we're with you the whole way.",
+    dur: 16,
+    vo: "And this is not a one-and-done solution. Because every business prices a bit differently, we build it, you review it, we adjust it, and we repeat that until it's right. Then you go live. And as your business evolves with new logic and new materials, we're with you the whole way.",
   },
   {
     id: "5",

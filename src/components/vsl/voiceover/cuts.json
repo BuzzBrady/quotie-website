@@ -16,6 +16,7 @@
     { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 16.82, "to": 18.86 },
     { "id": "1c", "take": "recordings/scenes/03.m4a", "from": 1.16, "to": 18.88 },
     { "id": "2", "take": "recordings/scenes/11.m4a", "from": 0.98, "to": 13.86 },
+    { "id": "2b", "take": "recordings/scenes/12.m4a", "from": 0.98, "to": 17.02 },
     { "id": "3", "take": "recordings/scenes/04.m4a", "from": 1.2, "to": 12.36, "fixes": { "create": "Create", "quote.": "Quote.", "day-to-day.": "day to day." } },
     { "id": "4a", "take": "recordings/scenes/05.m4a", "from": 1.16, "to": 9.14 },
     { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 74.92, "to": 84.74 },
