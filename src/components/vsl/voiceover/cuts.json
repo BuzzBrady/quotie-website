@@ -11,7 +11,7 @@
     "place,": "place:"
   },
   "cuts": [
-    { "id": "1a", "take": "recordings/scenes/01b.m4a", "from": 0.86, "to": 17.32 },
+    { "id": "1a", "take": "recordings/scenes/01c.m4a", "from": 1.2, "to": 18.32 },
     { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 16.82, "to": 18.86 },
     { "id": "1c", "take": "recordings/voiceover-take1.m4a", "from": 20.42, "to": 40.52 },
     { "id": "2", "take": "recordings/voiceover-take1.m4a", "from": 41.46, "to": 51.7 },

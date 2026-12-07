@@ -55,7 +55,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "1a",
     chapter: "The quote you send now",
     dur: 17,
-    vo: "If you run a service-based business, I can probably guess how you quote. It's a spreadsheet, or a Word template, or some generic software that's built for everyone. Maybe lately it's an AI chatbot. And whichever it is, you end up in the same place: one plain page that took way too long to get right.",
+    vo: "If you guys run a service-based business, I can probably guess how you quote right now. It's a spreadsheet, or a Word template, or some generic software that's built for everyone. Maybe lately it's an AI chatbot. Whichever it is, you end up in the same place: one plain page that took way too long to get right.",
   },
   {
     id: "1b",

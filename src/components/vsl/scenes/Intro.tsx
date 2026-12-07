@@ -201,10 +201,10 @@ function Problem({ t }: { t: number }) {
   const sheetOut = 1 - ramp(b, 0, 0.5);
   // The three ways people quote now arrive one after another, then the result.
   const d = T["1a"].dur;
-  const wordAt = d * 0.3;
-  const appAt = d * 0.375;
-  const chatAt = d * 0.52;
-  const pageAt = d * 0.79;
+  const wordAt = d * 0.33;
+  const appAt = d * 0.4;
+  const chatAt = d * 0.54;
+  const pageAt = d * 0.81;
   const pageIn = ramp(l, pageAt, pageAt + 0.8);
   // The evening goes by while the quote gets fiddled with.
   const mins = Math.round(lerp(CLOCK_FROM, CLOCK_TO, ramp(l, 0.6, pageAt + 0.6)));
