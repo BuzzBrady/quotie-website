@@ -452,7 +452,7 @@ function WithYou({ t }: { t: number }) {
           })}
         </div>
         <Appear t={l} at={T["2b"].dur - 1.8} className="mt-5">
-          <Mono className="text-[12px] text-brand-blue">And we&apos;re still here when your pricing changes</Mono>
+          <Mono className="text-[12px] text-brand-blue">New logic, new materials: we keep it up to date with you</Mono>
         </Appear>
       </div>
     </>
