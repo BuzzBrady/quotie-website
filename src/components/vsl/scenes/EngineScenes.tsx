@@ -513,7 +513,13 @@ const BIG_FORM: { section: string; fields: [string, string][] }[] = [
   },
 ];
 const FIELD_COUNT = BIG_FORM.reduce((n, sec) => n + sec.fields.length, 0);
-const FURTHER = ["Price matrices", "Sections that repeat", "Rules that depend on rules", "Up to four options"];
+// Plain-English examples of what the rules do. Each lights up the fields it reads.
+const FURTHER: { text: string; fields: string[] }[] = [
+  { text: "The size and the brand set the price", fields: ["System size", "Inverter brand", "Panel range"] },
+  { text: "A steep roof or a long drive adds to it", fields: ["Roof pitch", "Distance"] },
+  { text: "One answer changes what gets asked next", fields: ["Battery", "Backup circuits", "EV charger"] },
+  { text: "Up to four options, priced side by side", fields: ["Option A", "Option B", "Option C", "Option D"] },
+];
 
 // Scene timings in seconds: three questions held close up, then the pull-back.
 const ZOOM_AT = 2.6;
@@ -573,6 +579,14 @@ function MuchFurther({ t }: { t: number }) {
               </div>
               {sec.fields.map(([label, value], r) => {
                 const first = c === 0 && r < 3;
+                // Cyan while this field is the point: the three example questions at
+                // the start, then whichever plain-English example is on screen.
+                const lit = Math.max(
+                  first ? 1 - z : 0,
+                  ...FURTHER.map((f, i) =>
+                    f.fields.includes(label) ? hold(l, FURTHER_AT[i], FURTHER_AT[i + 1] ?? CLOSING_AT, 0.3) : 0,
+                  ),
+                );
                 const o = first ? stagger(l, 0.8, 0.35, r, 0.3) : stagger(l, ZOOM_AT + 0.3, 0.11, order++, 0.3);
                 return (
                   <div key={label} className="mt-2" style={{ opacity: o }}>
@@ -580,8 +594,8 @@ function MuchFurther({ t }: { t: number }) {
                     <div
                       className="mt-0.5 rounded border px-2 py-1 text-[11.5px] text-white"
                       style={{
-                        borderColor: first ? "rgba(57,185,229,0.7)" : "rgba(255,255,255,0.14)",
-                        background: first ? "rgba(57,185,229,0.12)" : "rgba(255,255,255,0.04)",
+                        borderColor: `rgba(${lerp(255, 57, lit)},${lerp(255, 185, lit)},${lerp(255, 229, lit)},${lerp(0.14, 0.8, lit)})`,
+                        background: `rgba(${lerp(255, 57, lit)},${lerp(255, 185, lit)},${lerp(255, 229, lit)},${lerp(0.04, 0.16, lit)})`,
                       }}
                     >
                       {value}
@@ -594,18 +608,25 @@ function MuchFurther({ t }: { t: number }) {
         </div>
       </div>
 
-      <div className="absolute left-[90px] right-[90px] top-[548px] flex gap-3">
-        {FURTHER.map((f, i) => (
-          <span
-            key={f}
-            className="rounded-md border border-brand-cyan/50 px-3.5 py-2 font-jakarta text-[17px] font-bold text-white"
-            style={{ opacity: ramp(l, FURTHER_AT[i], FURTHER_AT[i] + 0.4) }}
-          >
-            {f}
-          </span>
-        ))}
+      <div className="absolute left-[90px] top-[540px] grid w-[1100px] grid-cols-4 gap-4">
+        {FURTHER.map((f, i) => {
+          const on = hold(l, FURTHER_AT[i], FURTHER_AT[i + 1] ?? CLOSING_AT, 0.3);
+          return (
+            <div
+              key={f.text}
+              className="rounded-md border px-4 py-3"
+              style={{
+                opacity: ramp(l, FURTHER_AT[i], FURTHER_AT[i] + 0.4),
+                borderColor: `rgba(57,185,229,${lerp(0.25, 0.8, on)})`,
+                background: `rgba(57,185,229,${lerp(0, 0.1, on)})`,
+              }}
+            >
+              <div className="font-jakarta text-[17px] font-bold leading-snug text-white">{f.text}</div>
+            </div>
+          );
+        })}
       </div>
-      <Appear t={l} at={CLOSING_AT} className="absolute left-[90px] top-[622px]">
+      <Appear t={l} at={CLOSING_AT} className="absolute left-[90px] top-[634px]">
         <div className="font-jakarta text-[28px] font-bold tracking-[-0.02em] text-white">
           A lot of moving parts. <span className="mark-live">That&apos;s why we call it an engine.</span>
         </div>
