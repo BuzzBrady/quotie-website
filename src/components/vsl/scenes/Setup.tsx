@@ -32,6 +32,8 @@ const BUILDS = [
 
 // When each built thing ticks in, timed to the recording ("your form, your pricing logic, ...").
 const BUILD_AT = [10, 10.6, 11.6, 12.4];
+const ROUNDS = ["We build", "You review", "We adjust"];
+const ROUNDS_AT = 11.8; // retime to the recording once the back-and-forth line is recorded
 
 export function WeBuild({ t }: { t: number }) {
   const l = t - T["2"].start;
@@ -100,8 +102,19 @@ export function WeBuild({ t }: { t: number }) {
             );
           })}
         </div>
-        <Appear t={l} at={13.2} className="mt-5">
-          <Mono className="text-[12px] text-ink-faint">Built and tested by the Quotie team</Mono>
+        {/* The back-and-forth: it takes a few rounds with the business to get right. */}
+        <div className="mt-5 flex items-center gap-3">
+          {ROUNDS.map((r, i) => (
+            <div key={r} className="flex items-center gap-3" style={{ opacity: ramp(l, ROUNDS_AT + i * 0.45, ROUNDS_AT + i * 0.45 + 0.35) }}>
+              {i > 0 && <span className="font-mono text-[14px] text-rule-strong">→</span>}
+              <span className="rounded-md bg-sheet px-3 py-1.5 font-jakarta text-[15px] font-bold text-ink ring-1 ring-rule">
+                {r}
+              </span>
+            </div>
+          ))}
+        </div>
+        <Appear t={l} at={ROUNDS_AT + 1.5} className="mt-3">
+          <Mono className="text-[12px] text-brand-blue">A few rounds with you, until it&apos;s right</Mono>
         </Appear>
       </div>
     </>

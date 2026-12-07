@@ -115,7 +115,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "2",
     chapter: "We build it",
     dur: 14,
-    vo: "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents.",
+    vo: "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents. Then we work through it with you. Every business prices a bit differently, so it takes a few rounds of back and forth to get it exactly right.",
   },
   {
     id: "5",
