@@ -243,19 +243,19 @@ function BatteryPhoto({ p }: { p: number }) {
 function TextBuilding({ t }: { t: number }) {
   const l = t - E.c;
   const blocks = [
-    { id: "system", text: scopeText("system"), at: 1.5 },
-    { id: "install", text: scopeText("install"), at: 2.5 },
-    { id: "battery", text: scopeText("battery"), at: 3.7 },
-    { id: "grid", text: scopeText("grid"), at: 5.2 },
+    { id: "system", text: scopeText("system"), at: 3.0 },
+    { id: "install", text: scopeText("install"), at: 3.5 },
+    { id: "battery", text: scopeText("battery"), at: 4.0 },
+    { id: "grid", text: scopeText("grid"), at: 5.4 },
   ];
   const leftOut = scopeText("install", single);
   return (
     <div className={PANEL} style={{ opacity: hold(t, E.c, E.d) }}>
       <PanelTitle n="02" title="Text and image building" />
-      <Appear t={l} at={0.5}>
+      <Appear t={l} at={2.1}>
         <Rule when="Battery is not None" then={["Write the battery and backup circuit paragraph", "Place the battery photo beside it"]} />
       </Appear>
-      <Appear t={l} at={1.2} className="mt-5">
+      <Appear t={l} at={2.8} className="mt-5">
         <Mono className="text-[11px] text-white/45">Scope of works</Mono>
         <div className="mt-2 space-y-2.5">
           {blocks.map((b) => {
@@ -269,13 +269,18 @@ function TextBuilding({ t }: { t: number }) {
                     <Mono className="ml-3 text-[10px] text-brand-cyan">Written in</Mono>
                   )}
                 </p>
-                {mark && <BatteryPhoto p={ramp(l, b.at + 1.5, b.at + 2)} />}
+                {mark && <BatteryPhoto p={ramp(l, b.at + 2.4, b.at + 2.9)} />}
               </div>
             );
           })}
-          <Appear t={l} at={5.9} y={0}>
+          <Appear t={l} at={7.4} y={0}>
             <p className="text-[18px] leading-[1.45] text-white/30 line-through">{leftOut}</p>
             <Mono className="text-[10px] text-white/40">Left out · single storey only</Mono>
+          </Appear>
+          <Appear t={l} at={8.6} className="pt-2">
+            <Mono className="text-[12px] text-brand-cyan">
+              A different battery: a different paragraph and a different photo
+            </Mono>
           </Appear>
         </div>
       </Appear>

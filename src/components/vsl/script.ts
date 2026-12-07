@@ -90,8 +90,8 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "4c",
     chapter: "Your engine",
-    dur: 9.5,
-    vo: "Two: text and images. Battery selected, so the backup circuit goes into the scope of works, with the battery's photo beside it.",
+    dur: 12,
+    vo: "Two: text and images. Battery selected, so the backup circuit goes into the scope of works, with the battery's photo beside it. This, again, changes dynamically based on what battery is selected.",
   },
   {
     id: "4d",

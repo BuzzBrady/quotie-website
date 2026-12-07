@@ -3,7 +3,7 @@
   "model": null,
   "clips": {
     "2": {
-      "src": "/vsl/vo/2.m4a?v=mxdx0po5",
+      "src": "/vsl/vo/2.m4a?v=mxdx4c66",
       "dur": 13.14,
       "text": "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents.",
       "cues": [
@@ -35,7 +35,7 @@
       ]
     },
     "3": {
-      "src": "/vsl/vo/3.m4a?v=mxdx0pv9",
+      "src": "/vsl/vo/3.m4a?v=mxdx4cd2",
       "dur": 11.42,
       "text": "So, here's what that looks like day to day. You or your team fill in a form. This is a simple example, a solar installer. A few questions on a phone, on site, then hit Create Quote.",
       "cues": [
@@ -62,7 +62,7 @@
       ]
     },
     "1a": {
-      "src": "/vsl/vo/1a.m4a?v=mxdx0pcr",
+      "src": "/vsl/vo/1a.m4a?v=mxdx4bue",
       "dur": 17.38,
       "text": "If you guys run a service-based business, I can probably guess how you quote right now. It's a spreadsheet or a Word template or some generic software that's built for everyone. Maybe lately it's an AI chatbot. Whichever it is, you end up in the same place: one plain page that took way too long to get right.",
       "cues": [
@@ -94,7 +94,7 @@
       ]
     },
     "1b": {
-      "src": "/vsl/vo/1b.m4a?v=mxdx0phi",
+      "src": "/vsl/vo/1b.m4a?v=mxdx4bzd",
       "dur": 2.3,
       "text": "And it looks like every other quote your customer got.",
       "cues": [
@@ -106,7 +106,7 @@
       ]
     },
     "1c": {
-      "src": "/vsl/vo/1c.m4a?v=mxdx0pl4",
+      "src": "/vsl/vo/1c.m4a?v=mxdx4c33",
       "dur": 17.98,
       "text": "Welcome to Quotie. We've spent nearly two years building a different way to quote. Your own business logic built into a custom engine that generates a full proposal for every job. Your scope, your options, your pricing, your past work, your reviews, your terms, everything bundled into one nice proposal.",
       "cues": [
@@ -143,7 +143,7 @@
       ]
     },
     "4a": {
-      "src": "/vsl/vo/4a.m4a?v=mxdx0pxp",
+      "src": "/vsl/vo/4a.m4a?v=mxdx4cfp",
       "dur": 8.24,
       "text": "Nothing here is previewed. Everything is truly dynamic. Your answers go straight into a custom engine built on your rules, and it does three things.",
       "cues": [
@@ -170,7 +170,7 @@
       ]
     },
     "4b": {
-      "src": "/vsl/vo/4b.m4a?v=mxdx0pzc",
+      "src": "/vsl/vo/4b.m4a?v=mxdx4chg",
       "dur": 10.08,
       "text": "One: calculations. Double storey, so labour moves to the two-storey rate. Any additional equipment like harnessing gear or an EWP hire goes in as well.",
       "cues": [
@@ -187,24 +187,34 @@
       ]
     },
     "4c": {
-      "src": "/vsl/vo/4c.m4a?v=mxdx0q0s",
-      "dur": 5.12,
-      "text": "Two: text. Battery selected, so the backup circuit goes into the scope of works.",
+      "src": "/vsl/vo/4c.m4a?v=mxdx4ckc",
+      "dur": 11.56,
+      "text": "Two: text and images. Battery selected, so the backup circuit goes into the scope of works, with the battery's photo beside it. This, again, changes dynamically based on what battery is selected.",
       "cues": [
         {
           "at": 0.08,
-          "end": 1.44,
-          "text": "Two: text."
+          "end": 2.02,
+          "text": "Two: text and images."
         },
         {
-          "at": 1.44,
-          "end": 4.94,
-          "text": "Battery selected, so the backup circuit goes into the scope of works."
+          "at": 2.02,
+          "end": 4.58,
+          "text": "Battery selected, so the backup circuit goes into the"
+        },
+        {
+          "at": 4.58,
+          "end": 7.92,
+          "text": "scope of works, with the battery's photo beside it."
+        },
+        {
+          "at": 7.92,
+          "end": 11.38,
+          "text": "This, again, changes dynamically based on what battery is selected."
         }
       ]
     },
     "4d": {
-      "src": "/vsl/vo/4d.m4a?v=mxdx0q28",
+      "src": "/vsl/vo/4d.m4a?v=mxdx4clt",
       "dur": 8.4,
       "text": "Three: pages. Battery quoted, so the battery spec and warranty pages go in. No battery, no battery pages.",
       "cues": [
@@ -221,7 +231,7 @@
       ]
     },
     "4e": {
-      "src": "/vsl/vo/4e.m4a?v=mxdx0q38",
+      "src": "/vsl/vo/4e.m4a?v=mxdx4cmw",
       "dur": 4.02,
       "text": "And a fully fleshed out multi-page proposal comes back.",
       "cues": [
@@ -233,7 +243,7 @@
       ]
     },
     "4f": {
-      "src": "/vsl/vo/4f.m4a?v=mxdx0q55",
+      "src": "/vsl/vo/4f.m4a?v=mxdx4cp6",
       "dur": 12.48,
       "text": "That example had three fields and three rules. A real build goes a lot further. Full matrices, sections that repeat for every room, rules that depend on other rules, up to four options on one quote.",
       "cues": [
@@ -260,7 +270,7 @@
       ]
     },
     "2b": {
-      "src": "/vsl/vo/2b.m4a?v=mxdx0ps3",
+      "src": "/vsl/vo/2b.m4a?v=mxdx4c9o",
       "dur": 16.3,
       "text": "And this is not a one-and-done solution. Because every business prices a bit differently, we build it, you review it, we adjust it, and we repeat that until it's right. Then you go live. And as your business evolves with new logic and new materials, we're with you the whole way.",
       "cues": [
