@@ -32,10 +32,8 @@ const BUILDS = [
 
 // When each built thing ticks in, timed to the recording ("your form, your pricing logic, ...").
 const BUILD_AT = [10, 10.6, 11.6, 12.4];
-const ROUNDS = ["We build", "You review", "We adjust"];
-const ROUNDS_AT = 11.8; // retime to the recording once the back-and-forth line is recorded
 
-export function WeBuild({ t }: { t: number }) {
+function WeBuildMain({ t }: { t: number }) {
   const l = t - T["2"].start;
   return (
     <>
@@ -102,19 +100,8 @@ export function WeBuild({ t }: { t: number }) {
             );
           })}
         </div>
-        {/* The back-and-forth: it takes a few rounds with the business to get right. */}
-        <div className="mt-5 flex items-center gap-3">
-          {ROUNDS.map((r, i) => (
-            <div key={r} className="flex items-center gap-3" style={{ opacity: ramp(l, ROUNDS_AT + i * 0.45, ROUNDS_AT + i * 0.45 + 0.35) }}>
-              {i > 0 && <span className="font-mono text-[14px] text-rule-strong">→</span>}
-              <span className="rounded-md bg-sheet px-3 py-1.5 font-jakarta text-[15px] font-bold text-ink ring-1 ring-rule">
-                {r}
-              </span>
-            </div>
-          ))}
-        </div>
-        <Appear t={l} at={ROUNDS_AT + 1.5} className="mt-3">
-          <Mono className="text-[12px] text-brand-blue">A few rounds with you, until it&apos;s right</Mono>
+        <Appear t={l} at={13.2} className="mt-5">
+          <Mono className="text-[12px] text-ink-faint">Built and tested by the Quotie team</Mono>
         </Appear>
       </div>
     </>
@@ -406,5 +393,77 @@ export function FillTheForm({ t }: { t: number }) {
         </Appear>
       </div>
     </>
+  );
+}
+
+/* 2b — not one-and-done: a few rounds with the business until it's right */
+
+const ROUNDS = [
+  { n: "01", name: "First build", note: "Built from your pricing session and your past quotes" },
+  { n: "02", name: "You review it", note: "\u201CTravel should start at 30 km, not 40.\u201D" },
+  { n: "03", name: "We adjust", note: "Rule changed, tested again" },
+  { n: "04", name: "Go live", note: "Your team trained and quoting" },
+];
+
+function WithYou({ t }: { t: number }) {
+  const l = t - T["2b"].start;
+  const step = (T["2b"].dur - 3.2) / ROUNDS.length;
+  return (
+    <>
+      <Appear t={l} at={0.2} className="absolute left-[90px] top-[84px]">
+        <Mono className="text-[13px] text-ink-faint">Setup · with you the whole way</Mono>
+      </Appear>
+      <Appear t={l} at={0.4} className="absolute left-[90px] top-[176px] w-[500px]">
+        <div className="font-jakarta text-[56px] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink">
+          It isn&apos;t
+          <br />
+          <span className="mark-live">one-and-done.</span>
+        </div>
+        <div className="mt-6 text-[21px] leading-relaxed text-ink-soft">
+          Every business prices a bit differently, so we go back and forth with you until it&apos;s right.
+        </div>
+      </Appear>
+
+      <div className="absolute left-[690px] top-[150px] w-[500px]">
+        <Appear t={l} at={0.8}>
+          <Mono className="text-[11px] text-brand-blue">A few rounds, together</Mono>
+        </Appear>
+        <div className="mt-4 border-t-2 border-ink" style={{ borderColor: `rgba(11,22,38,${ramp(l, 0.8, 1.3)})` }}>
+          {ROUNDS.map((r, i) => {
+            const at = 1.2 + i * step;
+            const done = ramp(l, at + step * 0.6, at + step * 0.6 + 0.3);
+            return (
+              <Appear key={r.n} t={l} at={at} y={8}>
+                <div className="flex items-center gap-4 border-b border-rule py-[18px]">
+                  <span className="w-7 font-mono text-[13px] text-brand-blue tnum">{r.n}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-jakarta text-[22px] font-bold tracking-[-0.02em] text-ink">{r.name}</div>
+                    <div className="text-[15px] text-ink-faint">{r.note}</div>
+                  </div>
+                  <span
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-blue text-white"
+                    style={{ opacity: 0.15 + 0.85 * done }}
+                  >
+                    <Check weight="bold" className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Appear>
+            );
+          })}
+        </div>
+        <Appear t={l} at={T["2b"].dur - 1.8} className="mt-5">
+          <Mono className="text-[12px] text-brand-blue">And we&apos;re still here when your pricing changes</Mono>
+        </Appear>
+      </div>
+    </>
+  );
+}
+
+export function WeBuild({ t }: { t: number }) {
+  if (t >= T["2b"].start) return <WithYou t={t} />;
+  return (
+    <div style={{ opacity: 1 - ramp(t, T["2b"].start - 0.35, T["2b"].start) }}>
+      <WeBuildMain t={t} />
+    </div>
   );
 }

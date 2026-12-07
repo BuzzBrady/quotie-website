@@ -39,7 +39,7 @@ const VISUAL_SLACK = 1.5;
 
 export type SegmentId =
   | "1a" | "1b" | "1c" | "2" | "3"
-  | "4a" | "4b" | "4c" | "4d" | "4e" | "4f" | "5"
+  | "4a" | "4b" | "4c" | "4d" | "4e" | "4f" | "2b" | "5"
   | "6a" | "6b" | "6c" | "6d" | "6e" | "6f" | "6g" | "6h" | "7";
 
 type SegmentDef = {
@@ -115,7 +115,13 @@ const SEGMENTS: SegmentDef[] = [
     id: "2",
     chapter: "We build it",
     dur: 14,
-    vo: "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents. Then we work through it with you. Every business prices a bit differently, so it takes a few rounds of back and forth to get it exactly right.",
+    vo: "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents.",
+  },
+  {
+    id: "2b",
+    chapter: "We build it",
+    dur: 10,
+    vo: "And it isn't one-and-done. Every business prices a bit differently, so we go back and forth with you until it's right, and we're with you the whole way.",
   },
   {
     id: "5",

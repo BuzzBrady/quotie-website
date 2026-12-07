@@ -17,7 +17,7 @@ declare global {
  * out at desktop width however small the player is on screen.
  *
  * On its own: `?t=42` shows a single frame, `?play=1` plays through, and
- * `?scene=12` loops one scene silently (1–21, in script order) with its line
+ * `?scene=12` loops one scene silently (1–22, in script order) with its line
  * underneath — for rehearsing and recording the voiceover scene by scene.
  */
 export default function ExplainerFramePage() {
