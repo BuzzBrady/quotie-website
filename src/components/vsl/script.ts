@@ -180,8 +180,8 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "7",
     chapter: "We build it. You quote.",
-    dur: 6,
-    vo: "We build it. You quote. Schedule a demo.",
+    dur: 12,
+    vo: "So in a nutshell, that's Quotie. We build it, you quote it. If you ever want to see it built around your business, just get into contact or schedule a demo below. Cheers.",
   },
 ];
 

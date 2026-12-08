@@ -243,12 +243,15 @@ export function Close({ t }: { t: number }) {
           <span className="font-jakarta text-[34px] font-extrabold tracking-[-0.03em] text-ink">Quotie</span>
         </div>
       </Appear>
-      <Appear t={l} at={0.7} className="mt-7">
+      <Appear t={l} at={2.5} className="mt-7">
         <div className="font-jakarta text-[92px] font-extrabold leading-none tracking-[-0.045em] text-ink">
           We build it. <span className="mark-live">You quote.</span>
         </div>
       </Appear>
-      <Appear t={l} at={2.2} className="mt-10">
+      <Appear t={l} at={4.8} className="mt-7">
+        <div className="text-[26px] text-ink-soft">See it built around your business.</div>
+      </Appear>
+      <Appear t={l} at={8.5} className="mt-9">
         <span className="inline-flex items-center gap-2.5 rounded-lg bg-ink px-7 py-4 text-[22px] font-semibold text-white">
           Schedule a demo <ArrowRight weight="bold" className="h-5 w-5" />
         </span>

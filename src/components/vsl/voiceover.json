@@ -3,7 +3,7 @@
   "model": null,
   "clips": {
     "2": {
-      "src": "/vsl/vo/2.m4a?v=mxdxx8gu",
+      "src": "/vsl/vo/2.m4a?v=mxdy41s9",
       "dur": 13.14,
       "text": "So how does this get built for you? Simple. You tell us how you'd price a job, send us a few quotes you've already done, from complex to simple, and we take it from there. Your form, your pricing logic, your wording, and all of your documents.",
       "cues": [
@@ -35,7 +35,7 @@
       ]
     },
     "3": {
-      "src": "/vsl/vo/3.m4a?v=mxdxx98d",
+      "src": "/vsl/vo/3.m4a?v=mxdy42ht",
       "dur": 11.42,
       "text": "So, here's what that looks like day to day. You or your team fill in a form. This is a simple example, a solar installer. A few questions on a phone, on site, then hit Create Quote.",
       "cues": [
@@ -62,7 +62,7 @@
       ]
     },
     "5": {
-      "src": "/vsl/vo/5.m4a?v=mxdxx8ot",
+      "src": "/vsl/vo/5.m4a?v=mxdy41yp",
       "dur": 13.04,
       "text": "Same answers in, same quote out, no matter who on your team fills in the form. This isn't AI. It can only do what your rules say. That's why the setup is real work, and it's why you can hit send without rereading it every time.",
       "cues": [
@@ -88,8 +88,40 @@
         }
       ]
     },
+    "7": {
+      "src": "/vsl/vo/7.m4a?v=mxdy42f9",
+      "dur": 11.1,
+      "text": "So in a nutshell, that's Quotie. We build it, you quote it. If you ever want to see it built around your business, just get into contact or schedule a demo below. Cheers.",
+      "cues": [
+        {
+          "at": 0.08,
+          "end": 2.36,
+          "text": "So in a nutshell, that's Quotie."
+        },
+        {
+          "at": 2.36,
+          "end": 4.48,
+          "text": "We build it, you quote it."
+        },
+        {
+          "at": 4.48,
+          "end": 7.08,
+          "text": "If you ever want to see it built around your business,"
+        },
+        {
+          "at": 7.08,
+          "end": 10.62,
+          "text": "just get into contact or schedule a demo below."
+        },
+        {
+          "at": 10.62,
+          "end": 10.92,
+          "text": "Cheers."
+        }
+      ]
+    },
     "1a": {
-      "src": "/vsl/vo/1a.m4a?v=mxdxx84o",
+      "src": "/vsl/vo/1a.m4a?v=mxdy41ff",
       "dur": 17.38,
       "text": "If you guys run a service-based business, I can probably guess how you quote right now. It's a spreadsheet or a Word template or some generic software that's built for everyone. Maybe lately it's an AI chatbot. Whichever it is, you end up in the same place: one plain page that took way too long to get right.",
       "cues": [
@@ -121,7 +153,7 @@
       ]
     },
     "1b": {
-      "src": "/vsl/vo/1b.m4a?v=mxdxx8a4",
+      "src": "/vsl/vo/1b.m4a?v=mxdy41ll",
       "dur": 2.3,
       "text": "And it looks like every other quote your customer got.",
       "cues": [
@@ -133,7 +165,7 @@
       ]
     },
     "1c": {
-      "src": "/vsl/vo/1c.m4a?v=mxdxx8dj",
+      "src": "/vsl/vo/1c.m4a?v=mxdy41p9",
       "dur": 17.98,
       "text": "Welcome to Quotie. We've spent nearly two years building a different way to quote. Your own business logic built into a custom engine that generates a full proposal for every job. Your scope, your options, your pricing, your past work, your reviews, your terms, everything bundled into one nice proposal.",
       "cues": [
@@ -170,7 +202,7 @@
       ]
     },
     "4a": {
-      "src": "/vsl/vo/4a.m4a?v=mxdxx9b6",
+      "src": "/vsl/vo/4a.m4a?v=mxdy42k9",
       "dur": 8.24,
       "text": "Nothing here is previewed. Everything is truly dynamic. Your answers go straight into a custom engine built on your rules, and it does three things.",
       "cues": [
@@ -197,7 +229,7 @@
       ]
     },
     "4b": {
-      "src": "/vsl/vo/4b.m4a?v=mxdxx9cw",
+      "src": "/vsl/vo/4b.m4a?v=mxdy42lw",
       "dur": 10.08,
       "text": "One: calculations. Double storey, so labour moves to the two-storey rate. Any additional equipment like harnessing gear or an EWP hire goes in as well.",
       "cues": [
@@ -214,7 +246,7 @@
       ]
     },
     "4c": {
-      "src": "/vsl/vo/4c.m4a?v=mxdxx9fd",
+      "src": "/vsl/vo/4c.m4a?v=mxdy42od",
       "dur": 11.56,
       "text": "Two: text and images. Battery selected, so the backup circuit goes into the scope of works, with the battery's photo beside it. This, again, changes dynamically based on what battery is selected.",
       "cues": [
@@ -241,7 +273,7 @@
       ]
     },
     "4d": {
-      "src": "/vsl/vo/4d.m4a?v=mxdxx9gk",
+      "src": "/vsl/vo/4d.m4a?v=mxdy42pq",
       "dur": 8.4,
       "text": "Three: pages. Battery quoted, so the battery spec and warranty pages go in. No battery, no battery pages.",
       "cues": [
@@ -258,7 +290,7 @@
       ]
     },
     "4e": {
-      "src": "/vsl/vo/4e.m4a?v=mxdxx9hl",
+      "src": "/vsl/vo/4e.m4a?v=mxdy42qw",
       "dur": 4.02,
       "text": "And a fully fleshed out multi-page proposal comes back.",
       "cues": [
@@ -270,7 +302,7 @@
       ]
     },
     "4f": {
-      "src": "/vsl/vo/4f.m4a?v=mxdxx9lm",
+      "src": "/vsl/vo/4f.m4a?v=mxdy42x2",
       "dur": 23.32,
       "text": "That simple solar example had three questions. A real build goes a lot further than that. This is what your custom quote form can look like. The size and the brand set the price. A steep roof or a long drive adds to it. One answer changes what gets asked next, and you can put up to four options on the one quote. That's why we call it an engine. It's all of your pricing logic working together.",
       "cues": [
@@ -322,7 +354,7 @@
       ]
     },
     "2b": {
-      "src": "/vsl/vo/2b.m4a?v=mxdxx8kh",
+      "src": "/vsl/vo/2b.m4a?v=mxdy41vp",
       "dur": 16.3,
       "text": "And this is not a one-and-done solution. Because every business prices a bit differently, we build it, you review it, we adjust it, and we repeat that until it's right. Then you go live. And as your business evolves with new logic and new materials, we're with you the whole way.",
       "cues": [
@@ -359,7 +391,7 @@
       ]
     },
     "6a": {
-      "src": "/vsl/vo/6a.m4a?v=mxdxx8s7",
+      "src": "/vsl/vo/6a.m4a?v=mxdy421a",
       "dur": 4.88,
       "text": "Then there's everything after the quote. Send it straight from your own Gmail or Outlook.",
       "cues": [
@@ -376,7 +408,7 @@
       ]
     },
     "6b": {
-      "src": "/vsl/vo/6b.m4a?v=mxdxx8tu",
+      "src": "/vsl/vo/6b.m4a?v=mxdy422j",
       "dur": 6.98,
       "text": "Your clients get their own hosted page. You know the moment they open it, and they can accept and sign right there online.",
       "cues": [
@@ -393,7 +425,7 @@
       ]
     },
     "6c": {
-      "src": "/vsl/vo/6c.m4a?v=mxdxx8vn",
+      "src": "/vsl/vo/6c.m4a?v=mxdy4243",
       "dur": 8,
       "text": "Your pipeline keeps itself up to date. A new lead, a booked site visit, a sent quote, a signature, each one moves the card for you.",
       "cues": [
@@ -415,7 +447,7 @@
       ]
     },
     "6d": {
-      "src": "/vsl/vo/6d.m4a?v=mxdxx8x5",
+      "src": "/vsl/vo/6d.m4a?v=mxdy425b",
       "dur": 5.56,
       "text": "Mark it won, and it becomes a job with your playbook attached to it and a signed copy on file.",
       "cues": [
@@ -432,7 +464,7 @@
       ]
     },
     "6e": {
-      "src": "/vsl/vo/6e.m4a?v=mxdxx90d",
+      "src": "/vsl/vo/6e.m4a?v=mxdy428o",
       "dur": 8.58,
       "text": "From there, it goes onto the schedule, who's on which job, which day, morning, midday, or afternoon, with a warning if someone's double-booked.",
       "cues": [
@@ -449,7 +481,7 @@
       ]
     },
     "6f": {
-      "src": "/vsl/vo/6f.m4a?v=mxdxx91m",
+      "src": "/vsl/vo/6f.m4a?v=mxdy429z",
       "dur": 5.54,
       "text": "Follow-ups, callback leads, site visits, calendar, and automations are all in there too.",
       "cues": [
@@ -461,7 +493,7 @@
       ]
     },
     "6g": {
-      "src": "/vsl/vo/6g.m4a?v=mxdxx934",
+      "src": "/vsl/vo/6g.m4a?v=mxdy42b5",
       "dur": 6,
       "text": "Prices change? Update them yourself. Anything that changes the logic or the wording comes through our team.",
       "cues": [
@@ -478,7 +510,7 @@
       ]
     },
     "6h": {
-      "src": "/vsl/vo/6h.m4a?v=mxdxx94i",
+      "src": "/vsl/vo/6h.m4a?v=mxdy42ch",
       "dur": 4.84,
       "text": "Quotie is the CRM. The one thing it doesn't do is calling and texting.",
       "cues": [
