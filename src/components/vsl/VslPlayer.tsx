@@ -55,6 +55,8 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
   const [ready, setReady] = useState(false);
   const [captions, setCaptions] = useState(true);
   const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(1);
+  const volumeRef = useRef(1);
   const [scale, setScale] = useState(0.5);
   const [fullscreen, setFullscreen] = useState(false);
   // Only ever rendered in the browser (inside the opened dialog), so this is safe to read up front.
@@ -138,6 +140,13 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
     if (musicRef.current) musicRef.current.muted = muted;
   }, [muted]);
 
+  // Viewer volume. The voice takes it directly; the music multiplies it into its fade
+  // on every frame. (Phones ignore volume set from a page and use their own buttons.)
+  useEffect(() => {
+    volumeRef.current = volume;
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
+
   /** Start the clip for the segment at `time`, from wherever `time` falls in it. */
   const voice = useCallback((time: number) => {
     // Music bed: loops under everything, fading in at the start and out at the end.
@@ -153,7 +162,7 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
       }
       const fadeIn = Math.min(1, time / 2);
       const fadeOut = Math.min(1, Math.max(0, (DURATION - time) / 1.5));
-      music.volume = Math.max(0, Math.min(fadeIn, fadeOut));
+      music.volume = Math.max(0, Math.min(fadeIn, fadeOut)) * volumeRef.current;
     }
     const audio = audioRef.current;
     if (!audio) return;
@@ -396,15 +405,32 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
           </span>
 
           {HAS_SOUND && (
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              aria-pressed={muted}
-              aria-label={muted ? "Unmute" : "Mute"}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/80 hover:bg-white/10"
-            >
-              {muted ? <SpeakerSlash className="h-5 w-5" /> : <SpeakerHigh className="h-5 w-5" />}
-            </button>
+            <div className="group flex shrink-0 items-center">
+              <button
+                type="button"
+                onClick={() => setMuted((m) => !m)}
+                aria-pressed={muted}
+                aria-label={muted ? "Unmute" : "Mute"}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/80 hover:bg-white/10"
+              >
+                {muted || volume === 0 ? <SpeakerSlash className="h-5 w-5" /> : <SpeakerHigh className="h-5 w-5" />}
+              </button>
+              {/* Slides out on hover or keyboard focus. Not shown on phones, which ignore page volume. */}
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={muted ? 0 : volume}
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setVolume(v);
+                  setMuted(v === 0);
+                }}
+                aria-label="Volume"
+                className="hidden h-1 w-0 cursor-pointer accent-white opacity-0 transition-all duration-150 focus-visible:ml-1 focus-visible:w-20 focus-visible:opacity-100 group-hover:ml-1 group-hover:w-20 group-hover:opacity-100 md:block"
+              />
+            </div>
           )}
 
           <button

@@ -30,7 +30,7 @@
     { "id": "7", "take": "recordings/scenes/22.m4a", "from": 1.2, "to": 12.04 },
     { "id": "3", "take": "recordings/scenes/04.m4a", "from": 1.2, "to": 12.36, "fixes": { "create": "Create", "quote.": "Quote.", "day-to-day.": "day to day." } },
     { "id": "4a", "take": "recordings/scenes/05.m4a", "from": 1.16, "to": 9.14 },
-    { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 74.92, "to": 84.74 },
+    { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 74.92, "to": 84.74, "boost": 3 },
     { "id": "4c", "take": "recordings/scenes/07.m4a", "from": 0.76, "to": 12.06, "fixes": { "Scopa": "scope of", "works": "works," } },
     { "id": "4d", "take": "recordings/voiceover-take1.m4a", "from": 92.94, "to": 101.08 },
     { "id": "4e", "take": "recordings/voiceover-take1.m4a", "from": 103.36, "to": 107.12 },

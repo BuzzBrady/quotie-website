@@ -249,7 +249,8 @@ function cut(cutsFile) {
     const from = Math.max(0, c.from - PAD_BEFORE);
     const to = Math.min(pcm.length / 2 / RATE, c.to + PAD_AFTER);
     const raw = pcm.subarray(Math.floor(from * RATE) * 2, Math.floor(to * RATE) * 2);
-    const slice = fade(level(raw, gainFor(raw)));
+    // "boost" (dB) nudges one clip by ear when the automatic level still sounds off.
+    const slice = fade(level(raw, gainFor(raw) * 10 ** ((c.boost ?? 0) / 20)));
 
     const wav = join(tmpdir(), `vsl-${c.id}-${process.pid}.wav`);
     writeFileSync(wav, wavFile(slice));
