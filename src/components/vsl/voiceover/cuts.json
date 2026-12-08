@@ -23,6 +23,6 @@
     { "id": "4c", "take": "recordings/scenes/07.m4a", "from": 0.76, "to": 12.06, "fixes": { "Scopa": "scope of", "works": "works," } },
     { "id": "4d", "take": "recordings/voiceover-take1.m4a", "from": 92.94, "to": 101.08 },
     { "id": "4e", "take": "recordings/voiceover-take1.m4a", "from": 103.36, "to": 107.12 },
-    { "id": "4f", "take": "recordings/voiceover-take1.m4a", "from": 108.92, "to": 121.14 }
+    { "id": "4f", "take": "recordings/scenes/10.m4a", "from": 0.96, "to": 24.02 }
   ]
 }

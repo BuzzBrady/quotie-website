@@ -522,10 +522,12 @@ const FURTHER: { text: string; fields: string[] }[] = [
 ];
 
 // Scene timings in seconds: three questions held close up, then the pull-back.
-const ZOOM_AT = 2.6;
-const ZOOM_END = 4.0;
-const FURTHER_AT = [6.4, 7.6, 9.2, 10.8];
-const CLOSING_AT = 12.2;
+// Timed to the recording.
+const ZOOM_AT = 3.4;
+const ZOOM_END = 4.8;
+const LABEL_AT = 5.9;
+const FURTHER_AT = [8.5, 10.8, 13.8, 16.4];
+const CLOSING_AT = 19.4;
 const ZOOM = 2.25;
 
 function MuchFurther({ t }: { t: number }) {
@@ -553,7 +555,7 @@ function MuchFurther({ t }: { t: number }) {
       >
         <span
           className="flex items-center gap-2 font-jakarta text-[17px] font-bold text-white"
-          style={{ opacity: ramp(l, ZOOM_END + 0.2, ZOOM_END + 0.7) }}
+          style={{ opacity: ramp(l, LABEL_AT, LABEL_AT + 0.5) }}
         >
           Your custom quote form
           <ArrowBendRightDown weight="bold" className="h-5 w-5 text-brand-cyan" />
@@ -628,7 +630,8 @@ function MuchFurther({ t }: { t: number }) {
       </div>
       <Appear t={l} at={CLOSING_AT} className="absolute left-[90px] top-[634px]">
         <div className="font-jakarta text-[28px] font-bold tracking-[-0.02em] text-white">
-          A lot of moving parts. <span className="mark-live">That&apos;s why we call it an engine.</span>
+          That&apos;s why we call it an engine:{" "}
+          <span className="mark-live">all of your pricing logic, working together.</span>
         </div>
       </Appear>
     </div>
