@@ -241,6 +241,8 @@ All prices incl. GST.
 
 Do NOT invent testimonials. Do NOT use fake names.
 
+**"Trusted by" slideshow** (`src/components/sections/SocialProof.tsx`, under the hero) lists customers by name and logo only, no quotes: the three above plus EcoFlow, Energy Renewables, TR Trade Group (NZ) and HDK Long Run Roofing (NZ), as named by Buzz on 8 Dec 2026. Logos live in `public/customers/`. Testimonials and quoted results stay limited to the three in the table.
+
 **Virtue Roofing (Jake Ruwhiu) is an archived customer no longer with Quotie — do NOT reference them anywhere** (testimonials, showcase, industry pages, stats like "10x more professional"). Removed 2026-08-16.
 
 ## Founders
@@ -336,7 +338,7 @@ The site reads like a quote document: cool paper, ink text, hairline rules. Toke
 - `script.ts` is the single source of truth: one entry per voiceover line with its length in seconds. Scene timing, subtitles and the player's duration all derive from it. To retime, change `dur` there.
 - Scenes (`scenes/*.tsx`) are pure functions of time `t` — no timers, no CSS transitions, no framer-motion — so the video can be scrubbed and exported frame by frame. Keep it that way.
 - The picture is the route `/explainer-frame` (noindex, no site chrome, no Meta pixel, `X-Frame-Options: SAMEORIGIN` in `next.config.ts`). `VslPlayer.tsx` embeds it in a 1280×720 iframe so the app mockups always lay out at desktop width, and owns the clock, controls and subtitles. `/explainer-frame?t=42` shows one frame; `?play=1` plays it.
-- Voiceover: an AI voice from ElevenLabs, one clip per script line. `node scripts/generate-voiceover.mjs --voice <id>` (needs `ELEVENLABS_API_KEY` in `.env.local`) writes `public/vsl/vo/*.mp3` and `src/components/vsl/voiceover.json`; the video then retimes itself to the clips. After changing a line in `script.ts`, regenerate just that line with `--only <id>`. With no clips in `voiceover.json` the video plays silent with subtitles.
+- Voiceover: Buzz's own recorded voice, one clip per script line, with a music bed. Raw takes go in `recordings/` (gitignored). `node scripts/import-voiceover.mjs transcribe <take>` gets word timings (needs `ELEVENLABS_API_KEY` in `.env.local`), `src/components/vsl/voiceover/cuts.json` says which stretch of which take is each line, and `node scripts/import-voiceover.mjs cut src/components/vsl/voiceover/cuts.json` writes `public/vsl/vo/*.m4a` and `src/components/vsl/voiceover.json` (levelled clips, subtitles timed to the spoken words). The video retimes itself to the clips; scene visuals are then timed to the words by hand in `scenes/*.tsx`. `scripts/generate-voiceover.mjs` (ElevenLabs text-to-speech) is kept as a fallback only.
 - It reuses the site's mockups (`PhoneForm` pieces, `AppMocks`, `CatalogMock`) plus video-only ones in `vsl/VslMocks.tsx` (pipeline, create-job dialog, schedule board, site visits, calendar). All the positioning rules below apply: nothing quote-like appears before Create Quote is pressed and the engine has run, and the example is labelled as an example.
 
 ### Animation philosophy
