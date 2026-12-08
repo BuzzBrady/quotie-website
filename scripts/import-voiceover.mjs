@@ -126,21 +126,58 @@ function wavFile(pcm) {
   return Buffer.concat([h, pcm]);
 }
 
-const VOICE_TARGET_DB = -27; // speech level every clip is brought to, so clips match
-/** Level of the spoken parts only: 50ms frames within 20 dB of the loudest, so pauses don't count. */
+const VOICE_TARGET_DB = -26.5; // speech level every clip is brought to, so clips match
+/** One biquad filter pass (RBJ cookbook coefficients) over float samples. */
+function biquad(x, { b0, b1, b2, a1, a2 }) {
+  const y = new Float64Array(x.length);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) {
+    const v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1; x1 = x[i]; y2 = y1; y1 = v;
+    y[i] = v;
+  }
+  return y;
+}
+const highPass = (f, q) => {
+  const w = (2 * Math.PI * f) / RATE, al = Math.sin(w) / (2 * q), c = Math.cos(w), a0 = 1 + al;
+  return { b0: (1 + c) / 2 / a0, b1: -(1 + c) / a0, b2: (1 + c) / 2 / a0, a1: (-2 * c) / a0, a2: (1 - al) / a0 };
+};
+const highShelf = (f, dB, q) => {
+  const A = 10 ** (dB / 40), w = (2 * Math.PI * f) / RATE, c = Math.cos(w);
+  const al = Math.sin(w) / (2 * q), r = 2 * Math.sqrt(A) * al, a0 = A + 1 - (A - 1) * c + r;
+  return {
+    b0: (A * (A + 1 + (A - 1) * c + r)) / a0,
+    b1: (-2 * A * (A - 1 + (A + 1) * c)) / a0,
+    b2: (A * (A + 1 + (A - 1) * c - r)) / a0,
+    a1: (2 * (A - 1 - (A + 1) * c)) / a0,
+    a2: (A + 1 - (A - 1) * c - r) / a0,
+  };
+};
+
+/**
+ * How loud a clip sounds, not just how big its waveform is: the samples are weighted
+ * the way the ear hears them (rumble cut, presence lifted, as in broadcast loudness
+ * metering) and only the spoken 50ms frames count. A take recorded further from the
+ * mic has less presence, so plain RMS rates it louder than it sounds.
+ */
 const rmsOf = (pcm) => {
-  const W = Math.floor(RATE * 0.05);
   const n = Math.floor(pcm.length / 2);
+  let x = new Float64Array(n);
+  for (let i = 0; i < n; i++) x[i] = pcm.readInt16LE(i * 2);
+  x = biquad(biquad(x, highShelf(1680, 4, 0.707)), highPass(60, 0.5));
+  const W = Math.floor(RATE * 0.05);
   const frames = [];
   for (let k = 0; k + W <= n; k += W) {
     let sum = 0;
-    for (let j = 0; j < W; j++) sum += pcm.readInt16LE((k + j) * 2) ** 2;
+    for (let j = 0; j < W; j++) sum += x[k + j] ** 2;
     frames.push(sum / W);
   }
   if (frames.length === 0) return 1;
-  const gate = Math.max(...frames) / 100;
+  // Gate relative to the typical loud frame, so one spike doesn't set the bar.
+  const sorted = [...frames].sort((p, q) => p - q);
+  const gate = sorted[Math.floor(sorted.length * 0.9)] / 100;
   const spoken = frames.filter((f) => f >= gate);
-  return Math.sqrt(spoken.reduce((a, f) => a + f, 0) / spoken.length);
+  return Math.sqrt(spoken.reduce((p, f) => p + f, 0) / spoken.length);
 };
 
 /** Apply gain with a soft ceiling, so louder peaks round off instead of clipping. */

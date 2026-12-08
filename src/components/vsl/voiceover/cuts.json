@@ -14,7 +14,7 @@
   },
   "cuts": [
     { "id": "1a", "take": "recordings/scenes/01c.m4a", "from": 1.2, "to": 18.32 },
-    { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 16.82, "to": 18.86 },
+    { "id": "1b", "take": "recordings/voiceover-take1.m4a", "from": 16.82, "to": 18.86, "boost": 3 },
     { "id": "1c", "take": "recordings/scenes/03.m4a", "from": 1.16, "to": 18.88 },
     { "id": "2", "take": "recordings/scenes/11.m4a", "from": 0.98, "to": 13.86 },
     { "id": "2b", "take": "recordings/scenes/12.m4a", "from": 0.98, "to": 17.02 },
@@ -32,8 +32,8 @@
     { "id": "4a", "take": "recordings/scenes/05.m4a", "from": 1.16, "to": 9.14 },
     { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 74.92, "to": 84.74, "boost": 3 },
     { "id": "4c", "take": "recordings/scenes/07.m4a", "from": 0.76, "to": 12.06, "fixes": { "Scopa": "scope of", "works": "works," } },
-    { "id": "4d", "take": "recordings/voiceover-take1.m4a", "from": 92.94, "to": 101.08 },
-    { "id": "4e", "take": "recordings/voiceover-take1.m4a", "from": 103.36, "to": 107.12 },
+    { "id": "4d", "take": "recordings/voiceover-take1.m4a", "from": 92.94, "to": 101.08, "boost": 3 },
+    { "id": "4e", "take": "recordings/scenes/09.m4a", "from": 1.22, "to": 4.28, "fixes": { "out": "out," } },
     { "id": "4f", "take": "recordings/scenes/10.m4a", "from": 0.96, "to": 24.02 }
   ]
 }

@@ -103,7 +103,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "4e",
     chapter: "Your engine",
     dur: 5.5,
-    vo: "And a fully fleshed-out, multi-page proposal comes back.",
+    vo: "And a fully fleshed out, multi-page proposal comes back.",
   },
   {
     id: "4f",
