@@ -241,7 +241,7 @@ All prices incl. GST.
 
 Do NOT invent testimonials. Do NOT use fake names.
 
-**"Trusted by" slideshow** (`src/components/sections/SocialProof.tsx`, under the hero) lists customers by name and logo only, no quotes: the three above plus Energy Flo Renewables, TR Trade Group (NZ) and HDK Long Run Roofing (NZ), as named by Buzz on 8 Dec 2026. Logos live in `public/customers/`. Testimonials and quoted results stay limited to the three in the table.
+**"Trusted by" slideshow** (`src/components/sections/SocialProof.tsx`, under the hero) lists customers by name and logo only, no quotes: the three above plus EnergyFlo Renewables, TR Trade Group (NZ) and HDK Long Run Roofing (NZ), as named by Buzz on 8 Dec 2026. Each slide links to the customer's own website. Logos live in `public/customers/`. Testimonials and quoted results stay limited to the three in the table.
 
 **Virtue Roofing (Jake Ruwhiu) is an archived customer no longer with Quotie — do NOT reference them anywhere** (testimonials, showcase, industry pages, stats like "10x more professional"). Removed 2026-08-16.
 
