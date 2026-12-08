@@ -55,8 +55,9 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
   const [ready, setReady] = useState(false);
   const [captions, setCaptions] = useState(true);
   const [muted, setMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
-  const volumeRef = useRef(1);
+  // Starts halfway so the viewer has room to turn it up as well as down.
+  const [volume, setVolume] = useState(0.5);
+  const volumeRef = useRef(0.5);
   const [scale, setScale] = useState(0.5);
   const [fullscreen, setFullscreen] = useState(false);
   // Only ever rendered in the browser (inside the opened dialog), so this is safe to read up front.
@@ -113,6 +114,7 @@ export default function VslPlayer({ autoPlay = true }: { autoPlay?: boolean }) {
   useEffect(() => {
     if (!HAS_SOUND) return;
     audioRef.current = new Audio();
+    audioRef.current.volume = volumeRef.current;
     if (MUSIC) {
       const m = new Audio(MUSIC.src);
       m.preload = "auto";
