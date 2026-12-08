@@ -28,6 +28,7 @@ export const TRADE_TYPES = [
 
 export const NAV_LINKS = [
   { name: "Features", href: "/features" },
+  { name: "AI Connector", href: "/ai-connector" },
   { name: "Pricing", href: "/pricing" },
   { name: "Industries", href: "/industries" },
   { name: "Blog", href: "/blog" },
@@ -38,6 +39,7 @@ export const FOOTER_LINKS = {
   Product: [
     { name: "Features", href: "/features" },
     { name: "Pricing", href: "/pricing" },
+    { name: "AI Connector", href: "/ai-connector" },
     { name: "Integrations", href: "/features#integrations" },
     { name: "Changelog", href: "/changelog" },
   ],
