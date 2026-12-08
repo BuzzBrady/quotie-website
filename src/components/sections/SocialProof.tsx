@@ -12,13 +12,12 @@ import Container from "@/components/ui/Container";
 type Customer = { name: string; trade?: string; country: "Australia" | "New Zealand"; logo?: string };
 
 const CUSTOMERS: Customer[] = [
-  { name: "Bolton EC", trade: "Solar & Electrical", country: "Australia" },
-  { name: "Hughes Electrical Group", trade: "Solar & Electrical", country: "Australia" },
-  { name: "Coastal Cleans Co", trade: "Cleaning", country: "Australia" },
-  { name: "EcoFlow", country: "Australia" },
-  { name: "Energy Renewables", country: "Australia" },
-  { name: "TR Trade Group", country: "New Zealand" },
-  { name: "HDK Long Run Roofing", trade: "Roofing", country: "New Zealand" },
+  { name: "Bolton EC", trade: "Solar & Electrical", country: "Australia", logo: "bolton-ec.png" },
+  { name: "Hughes Electrical Group", trade: "Solar & Electrical", country: "Australia", logo: "hughes-electrical-group.png" },
+  { name: "Coastal Cleans Co", trade: "Cleaning", country: "Australia", logo: "coastal-cleans-co.png" },
+  { name: "Energy Flo Renewables", country: "Australia", logo: "energy-flo-renewables.png" },
+  { name: "TR Trade Group", country: "New Zealand", logo: "tr-trade-group.png" },
+  { name: "HDK Long Run Roofing", trade: "Roofing", country: "New Zealand", logo: "hdk-long-run-roofing.png" },
 ];
 
 const HOLD_MS = 2800;
@@ -101,7 +100,7 @@ export default function SocialProof() {
           ) : (
             <div
               aria-hidden
-              className="flex shrink-0 items-center gap-5 md:w-[420px]"
+              className="flex shrink-0 items-center md:w-[400px]"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
@@ -127,9 +126,6 @@ export default function SocialProof() {
                   </motion.div>
                 </AnimatePresence>
               </div>
-              <span className="shrink-0 font-mono text-[11px] text-ink-faint tnum">
-                {String(index + 1).padStart(2, "0")} / {String(CUSTOMERS.length).padStart(2, "0")}
-              </span>
             </div>
           )}
         </div>
