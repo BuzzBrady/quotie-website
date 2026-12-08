@@ -736,12 +736,12 @@ export function SameOut({ t }: { t: number }) {
             </div>
           </Appear>
           <div>
-            <Appear t={l} at={6.4}>
+            <Appear t={l} at={6.1}>
               <div className="text-[23px] leading-snug text-ink-soft">
                 It can only do <span className="mark-live text-ink">what your rules say.</span>
               </div>
             </Appear>
-            <Appear t={l} at={8.6}>
+            <Appear t={l} at={8.3}>
               <div className="mt-1 text-[23px] leading-snug text-ink-soft">
                 Real work to set up. Safe to send without re-reading every line.
               </div>

@@ -127,7 +127,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "5",
     chapter: "Rules, not AI",
     dur: 15,
-    vo: "Same answers in, same quote out, no matter who on your team fills in the form. It isn't AI. It can only do what your rules say. That's why the setup is real work, and it's why you can hit send without re-reading every line.",
+    vo: "Same answers in, same quote out, no matter who on your team fills in the form. This isn't AI. It can only do what your rules say. That's why the setup is real work, and it's why you can hit send without re-reading it every time.",
   },
   {
     id: "6a",
