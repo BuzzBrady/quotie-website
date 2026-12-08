@@ -84,27 +84,16 @@ function Toast({ icon, title, body }: { icon: React.ReactNode; title: string; bo
 function PipelineStep({ t }: { t: number }) {
   const l = t - T["6c"].start;
   const pos =
-    lerp(0, 1, glide(l, 2.2, 3)) + lerp(0, 1, glide(l, 4.3, 5.1)) + lerp(0, 2, glide(l, 6.5, 7.4));
+    lerp(0, 1, glide(l, 3.5, 4.1)) + lerp(0, 1, glide(l, 4.6, 5.2)) + lerp(0, 2, glide(l, 5.5, 6.3));
   const event =
-    l < 0.8
-      ? null
-      : l < 2.2
-        ? "New lead came in"
-        : l < 3
-          ? null
-          : l < 4.3
-            ? "Site visit booked"
-            : l < 5.1
-              ? null
-              : l < 6.5
-                ? "Quote sent"
-                : l < 7.4
-                  ? null
-                  : "Client signed";
+    // Each event is named as the narration says it, and the card moves with it.
+    l < 2.5 ? null : l < 3.5 ? "New lead came in" : l < 4.6 ? "Site visit booked" : l < 5.5 ? "Quote sent" : "Client signed";
   return <PipelineMock pos={pos} event={event} />;
 }
 
 const CUTS = [FollowUpsMock, SiteVisitsMock, CalendarMock, AutomationsMock];
+// When each quick cut starts, in seconds into the scene, timed to the recording.
+const CUT_AT = [0, 2.3, 3.3, 4.4];
 const CUT_LABELS = ["Follow-ups & callback leads", "Site visits", "Calendar", "Automations"];
 
 export function After({ t }: { t: number }) {
@@ -114,9 +103,8 @@ export function After({ t }: { t: number }) {
   const f = t - T["6f"].start;
   const g = t - T["6g"].start;
   const h = t - T["6h"].start;
-  const cutLen = T["6f"].dur / CUTS.length;
-  const cut = Math.min(CUTS.length - 1, Math.max(0, Math.floor(f / cutLen)));
-  const catalogStep = g < 1 ? 0 : g < 2.2 ? 1 : g < 4 ? 2 : g < 5.6 ? 3 : 4;
+  const cut = Math.max(0, CUT_AT.filter((at) => f >= at).length - 1);
+  const catalogStep = g < 0.9 ? 0 : g < 1.9 ? 1 : g < 3.4 ? 2 : g < 4.8 ? 3 : 4;
 
   if (t >= T["6h"].start) {
     return (
@@ -126,7 +114,7 @@ export function After({ t }: { t: number }) {
             Quotie <span className="mark-live">is the CRM.</span>
           </div>
         </Appear>
-        <Appear t={h} at={2.2} className="mt-6">
+        <Appear t={h} at={2.4} className="mt-6">
           <div className="text-[28px] text-white/70">
             The one thing it doesn&apos;t do is calling and texting.
           </div>
@@ -182,22 +170,22 @@ export function After({ t }: { t: number }) {
 
       <MockFrame t={t} from={T["6a"].start} to={T["6a"].end}>
         <SendMock />
-        <Tap t={t - T["6a"].start} at={3.6} className="left-[640px] top-[404px]" />
+        <Tap t={t - T["6a"].start} at={3.4} className="left-[640px] top-[404px]" />
       </MockFrame>
 
       <MockFrame t={t} from={T["6b"].start} to={T["6b"].end}>
-        <SignMock signed={b >= 5.4} />
-        <Appear t={b} at={1.4} y={-10} className="absolute right-4 top-12">
+        <SignMock signed={b >= 5.5} />
+        <Appear t={b} at={3} y={-10} className="absolute right-4 top-12">
           <ViewedToast />
         </Appear>
-        <Appear t={b} at={3} y={-10} className="absolute right-4 top-[116px]">
+        <Appear t={b} at={4} y={-10} className="absolute right-4 top-[116px]">
           <Toast
             icon={<DownloadSimple weight="fill" className="h-3.5 w-3.5" />}
             title="PDF downloaded"
             body="Sarah Mitchell downloaded Q-1043"
           />
         </Appear>
-        <Tap t={b} at={5.1} className="left-[520px] top-[318px]" />
+        <Tap t={b} at={5.2} className="left-[520px] top-[318px]" />
       </MockFrame>
 
       <MockFrame t={t} from={T["6c"].start} to={T["6c"].end} width={810}>
@@ -205,31 +193,31 @@ export function After({ t }: { t: number }) {
       </MockFrame>
 
       <MockFrame t={t} from={T["6d"].start} to={T["6d"].end}>
-        <div className="h-full" style={{ opacity: lerp(0.35, 1, ramp(d, 3.9, 4.4)) }}>
+        <div className="h-full" style={{ opacity: lerp(0.35, 1, ramp(d, 3.1, 3.6)) }}>
           <JobsMock />
         </div>
-        <Appear t={d} at={0.3} out={4.1} className="absolute left-[190px] top-[44px]">
+        <Appear t={d} at={0.3} out={3.3} className="absolute left-[190px] top-[44px]">
           <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-green-600 px-2.5 py-1 text-[10.5px] font-semibold text-white">
             <Trophy weight="fill" className="h-3 w-3" /> Marked as Won
             <ArrowRight weight="bold" className="h-3 w-3" />
           </div>
           <div className="relative">
-            <CreateJobDialog pressed={d >= 3.4} />
-            <Tap t={d} at={3.3} className="left-[270px] top-[352px]" />
+            <CreateJobDialog pressed={d >= 2.7} />
+            <Tap t={d} at={2.6} className="left-[270px] top-[352px]" />
           </div>
         </Appear>
       </MockFrame>
 
       <MockFrame t={t} from={T["6e"].start} to={T["6e"].end}>
-        <ScheduleMock newJob={ramp(t - T["6e"].start, 1.3, 2)} />
+        <ScheduleMock newJob={ramp(t - T["6e"].start, 1.6, 2.3)} />
       </MockFrame>
 
       {CUTS.map((Mock, i) => (
         <MockFrame
           key={i}
           t={t}
-          from={T["6f"].start + i * cutLen}
-          to={T["6f"].start + (i + 1) * cutLen}
+          from={T["6f"].start + CUT_AT[i]}
+          to={CUT_AT[i + 1] !== undefined ? T["6f"].start + CUT_AT[i + 1] : T["6f"].end}
         >
           <Mock />
         </MockFrame>

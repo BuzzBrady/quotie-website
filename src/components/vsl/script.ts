@@ -138,8 +138,8 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "6b",
     chapter: "After the quote",
-    dur: 8.5,
-    vo: "Your client gets their own hosted page. You know the moment they open it, and they can accept and sign right there online.",
+    dur: 8,
+    vo: "Your clients get their own hosted page. You know the moment they open it, and they can accept and sign right there online.",
   },
   {
     id: "6c",
@@ -151,7 +151,7 @@ const SEGMENTS: SegmentDef[] = [
     id: "6d",
     chapter: "After the quote",
     dur: 8,
-    vo: "Mark it won and it becomes a job, with your playbook attached and the signed copy on file.",
+    vo: "Mark it won, and it becomes a job, with your playbook attached to it and a signed copy on file.",
   },
   {
     id: "6e",
@@ -162,7 +162,7 @@ const SEGMENTS: SegmentDef[] = [
   {
     id: "6f",
     chapter: "After the quote",
-    dur: 9.5,
+    dur: 8,
     vo: "Follow-ups, callback leads, site visits, calendar and automations are all in there too.",
   },
   {

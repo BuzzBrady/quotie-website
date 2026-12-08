@@ -1,6 +1,7 @@
 {
   "fixes": {
     "Quoti.": "Quotie.",
+    "Quoti": "Quotie",
     "Quotey.": "Quotie.",
     "story,": "storey,",
     "two-story": "two-storey",
@@ -18,6 +19,14 @@
     { "id": "2", "take": "recordings/scenes/11.m4a", "from": 0.98, "to": 13.86 },
     { "id": "2b", "take": "recordings/scenes/12.m4a", "from": 0.98, "to": 17.02 },
     { "id": "5", "take": "recordings/scenes/13.m4a", "from": 0.98, "to": 13.76 },
+    { "id": "6a", "take": "recordings/scenes/14-17.m4a", "from": 1.56, "to": 6.18 },
+    { "id": "6b", "take": "recordings/scenes/14-17.m4a", "from": 8.36, "to": 15.08 },
+    { "id": "6c", "take": "recordings/scenes/14-17.m4a", "from": 17.3, "to": 25.04 },
+    { "id": "6d", "take": "recordings/scenes/14-17.m4a", "from": 27.16, "to": 32.46 },
+    { "id": "6e", "take": "recordings/scenes/18-21.m4a", "from": 0.86, "to": 9.18 },
+    { "id": "6f", "take": "recordings/scenes/18-21.m4a", "from": 11.4, "to": 16.68 },
+    { "id": "6g", "take": "recordings/scenes/18-21.m4a", "from": 19.94, "to": 25.68 },
+    { "id": "6h", "take": "recordings/scenes/18-21.m4a", "from": 28.56, "to": 33.14 },
     { "id": "3", "take": "recordings/scenes/04.m4a", "from": 1.2, "to": 12.36, "fixes": { "create": "Create", "quote.": "Quote.", "day-to-day.": "day to day." } },
     { "id": "4a", "take": "recordings/scenes/05.m4a", "from": 1.16, "to": 9.14 },
     { "id": "4b", "take": "recordings/voiceover-take1.m4a", "from": 74.92, "to": 84.74 },
